@@ -50,5 +50,9 @@
     { "folder": "film", "label": "Film" }
   ],
 
-  "videos": []
+  "videos": [
+    { "url": "https://youtube.com/shorts/dcpJlmf4LI0", "title": "Barber Shop Promo Reel | Faded Mensclub, BC" },
+    { "url": "https://youtube.com/shorts/mxKfqCHCgDs", "title": "Barber Shop Promo Reel | Faded Mensclub, BC" },
+    { "url": "https://youtube.com/shorts/hCoWCfWMd20", "title": "Barber Shop Promo Reel | Faded Mensclub, BC" }
+  ]
 }
