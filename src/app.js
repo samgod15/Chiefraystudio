@@ -45,10 +45,11 @@
     id: c.id, label: c.label, photos: c.photos, stories: c.stories, cover: c.cover, coverColor: c.coverColor,
   }));
   const findView = (id) => views.find((v) => v.id === id) || stories.find((v) => v.id === id);
-  if (data.videos.length) {
+  const clips = [...data.videos, ...data.reels];
+  if (clips.length) {
     views.push({
-      id: 'video', label: 'Video', videos: data.videos,
-      cover: 'https://i.ytimg.com/vi/' + data.videos[0].id + '/hqdefault.jpg', coverColor: '#1b1b1a',
+      id: 'video', label: 'Video', videos: clips,
+      cover: clips[0].id ? 'https://i.ytimg.com/vi/' + clips[0].id + '/hqdefault.jpg' : '', coverColor: '#1b1b1a',
     });
   }
 
@@ -179,13 +180,14 @@
       // A one-photo story already shows that photo at the top, so nothing repeats below.
       else renderPhotos(view.isStory && view.photos.length < 2 ? { ...view, photos: [] } : view, animate ? direction : 0);
     };
-    if (animate && !reduceMotion.matches && gallery.children.length) leaveGallery(direction).then(render);
+    if (animate && !reduceMotion.matches && (gallery.children.length || storyRow.children.length)) leaveGallery(direction).then(render);
     else render();
   }
 
   // The current photos slip out toward the side you're moving away from.
   function leaveGallery(direction) {
-    const items = [...gallery.children];
+    // Story cards live in their own row above the photos, so they leave with them.
+    const items = [...storyRow.children, ...gallery.children];
     gallery.classList.add('is-switching');
     const moves = items.slice(0, 40).map((el, i) => el.animate(
       [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(' + (-direction * 28) + 'px)' }],
@@ -566,6 +568,30 @@
       if (animate) enter(figure, index, direction);
       const frame = document.createElement('div');
       frame.className = 'video-frame';
+      if (video.file) {
+        // An MP4 from the reels folder: play it here and offer a download.
+        const player = document.createElement('video');
+        player.src = video.file;
+        player.controls = true;
+        player.playsInline = true;
+        player.preload = 'metadata';
+        player.className = 'video-file';
+        frame.append(player);
+        figure.append(frame);
+        const dl = document.createElement('a');
+        dl.className = 'video-dl';
+        dl.href = video.file;
+        dl.download = video.file.split('/').pop();
+        dl.textContent = 'Download reel';
+        figure.append(dl);
+        if (video.title) {
+          const caption = document.createElement('figcaption');
+          caption.textContent = video.title;
+          figure.append(caption);
+        }
+        gallery.append(figure);
+        continue;
+      }
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'video-play';

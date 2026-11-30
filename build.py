@@ -560,6 +560,18 @@ def build():
         videos.append({"id": vid, "title": item.get("title", ""),
                        "vertical": bool(item.get("vertical")) or "/shorts/" in url})
 
+    # Reels: MP4 files in reels/, played and downloadable on the site.
+    reels = []
+    for item in config.get("reels", []):
+        name = Path(str(item.get("file") or "")).name
+        if not name.lower().endswith(".mp4") or not (ROOT / "reels" / name).is_file():
+            warn(f"couldn't find reels/{name} (an .mp4 file in the reels folder)")
+            continue
+        (DIST / "reels").mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / "reels" / name, DIST / "reels" / name)
+        reels.append({"file": "reels/" + name, "title": item.get("title", ""),
+                      "vertical": bool(item.get("vertical"))})
+
     # Share image for link previews.
     share = None
     wanted = str(config.get("share_photo") or "").strip().strip("/")
@@ -652,6 +664,7 @@ def build():
         "categories": data_categories,
         "rolls": data_rolls,
         "videos": videos,
+        "reels": reels,
     }
     data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     data_json = data_json.replace("</", "<\\/")

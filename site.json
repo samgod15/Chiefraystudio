@@ -50,5 +50,9 @@
     { "folder": "film", "label": "Film" }
   ],
 
-  "videos": []
+  "videos": [],
+  "reels": [
+    { "file": "reel-1.mp4", "title": "Fresh Off the Chair", "vertical": true },
+    { "file": "reel-3.mp4", "title": "Hands Don't Lie", "vertical": true }
+  ]
 }
