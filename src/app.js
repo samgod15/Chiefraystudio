@@ -28,6 +28,40 @@
   // instead of in that category's grid. Every story photo links to its story from the
   // viewer ("behind the shot").
   const stories = (data.rolls || []).map((r) => ({ ...r, label: r.title, isStory: true }));
+
+  // Home page "Recent work": the first two stories, linked to their pages.
+  const recent = document.getElementById('p-recent');
+  if (recent) {
+    for (const st of stories.slice(0, 2)) {
+      const a = document.createElement('a');
+      a.href = '#/' + st.id;
+      const img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = st.cover;
+      const name = document.createElement('span');
+      name.textContent = st.title;
+      const meta = document.createElement('small');
+      meta.textContent = [st.client, st.place].filter(Boolean).join(' · ');
+      a.append(img, name, meta);
+      recent.append(a);
+    }
+  }
+
+  // "See client work": go to Business and scroll to its menu, not the old scroll position.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-see-work]');
+    if (!a) return;
+    e.preventDefault();
+    const nav = document.getElementById('nav-paths');
+    document.documentElement.style.overflowAnchor = 'none';
+    window.scrollTo({ top: nav.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' });
+    location.hash = '#/business';
+    setTimeout(() => {
+      window.scrollTo({ top: nav.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' });
+      document.documentElement.style.overflowAnchor = '';
+    }, 60);
+  });
   const categories = data.categories.map((c) => {
     const own = stories.filter((st) => st.category === c.id);
     const inStory = new Set(own.map((st) => st.id));

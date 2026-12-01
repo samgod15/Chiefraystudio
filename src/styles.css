@@ -1242,3 +1242,39 @@ body::before {
   from { transform: translate(-12vw, -6vh) scale(1); }
   to { transform: translate(12vw, 6vh) scale(1.15); }
 }
+
+/* ---- home: What I shoot, booking, recent work ---- */
+.p-band { padding: clamp(40px, 6vw, 72px) var(--gutter); border-top: 1px solid var(--rule); }
+.p-band h2 { font-family: var(--brand); font-size: clamp(26px, 3vw, 38px); margin: 0 0 22px; text-align: center; }
+.p-shoot { text-align: center; }
+.p-lead { max-width: 640px; margin: 0 auto 36px; color: var(--ink-soft); font-size: 18px; line-height: 1.5; }
+.p-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; }
+.p-card { background: var(--wall-deep); border-top: 2px solid var(--accent); padding: 26px 22px; text-align: left; }
+.p-num { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; }
+.p-card h3 { font-family: var(--brand); font-size: 22px; margin: 10px 0 8px; }
+.p-card p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.p-sub { font-family: var(--brand); font-size: 26px; margin: 56px 0 22px; text-align: center; }
+.p-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 1100px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; counter-reset: s; text-align: left; }
+.p-steps li { counter-increment: s; padding-top: 14px; border-top: 1px solid var(--rule); }
+.p-steps li::before { content: "0" counter(s); display: block; color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; margin-bottom: 8px; }
+.p-steps b { display: block; font-family: var(--brand); font-size: 18px; margin-bottom: 6px; }
+.p-steps span { color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.p-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; margin-top: 40px; }
+.p-btn { display: inline-block; padding: 15px 26px; border-radius: 2px; font-weight: 700; text-decoration: none; font-family: var(--brand); font-size: 17px; }
+.p-btn.primary { background: var(--accent); color: #1b1b1a; }
+.p-btn.ghost { border: 1px solid var(--rule); color: var(--ink); }
+.p-btn:hover { opacity: 0.88; }
+.p-trust { color: var(--ink-soft); font-size: 16px; margin: 14px 0 0; text-align: center; }
+.p-recent { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+.p-recent a { color: var(--ink); text-decoration: none; display: grid; gap: 8px; }
+.p-recent img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.p-recent span { font-family: var(--brand); font-weight: 700; font-size: 20px; }
+.p-recent small { color: var(--ink-soft); font-size: 15px; }
+
+/* ---- Business: one centred column of stories, same width ---- */
+.story-grid { display: grid; grid-template-columns: minmax(0, min(1100px, 82vw)); justify-content: center; gap: clamp(40px, 6vw, 72px); padding: 0; }
+.story-grid > .story-card { width: 100%; }
+.story-grid > .story-card .story-cover { aspect-ratio: 16 / 10; height: auto; max-height: none; width: 100%; margin-left: 0; margin-right: 0; }
+
+/* ---- Video: nothing wider than the screen, and no scrollbar on the player ---- */
+.videos.spotlight, .spot-wrap { max-width: 100%; overflow-x: clip; }
