@@ -187,7 +187,7 @@
   // The current photos slip out toward the side you're moving away from.
   function leaveGallery(direction) {
     // Story cards live in their own row above the photos, so they leave with them.
-    const items = [...storyRow.children, ...gallery.children];
+    const items = [...storyRow.querySelectorAll('.story-card'), ...storyRow.querySelectorAll('.story-more'), ...gallery.children];
     gallery.classList.add('is-switching');
     const moves = items.slice(0, 40).map((el, i) => el.animate(
       [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(' + (-direction * 28) + 'px)' }],
@@ -562,6 +562,8 @@
     gallery.className = 'videos';
     gallery.style.height = '';
     gallery.replaceChildren();
+    const reelTotal = view.videos.filter((v) => v.file).length;
+    let reelIndex = 0;
     for (const [index, video] of view.videos.entries()) {
       const figure = document.createElement('figure');
       figure.className = 'video' + (video.vertical ? ' is-vertical' : '');
@@ -569,21 +571,26 @@
       const frame = document.createElement('div');
       frame.className = 'video-frame';
       if (video.file) {
-        // An MP4 from the reels folder: play it here and offer a download.
+        // An MP4 from the reels folder: plays here, with no download option.
+        figure.classList.add('is-reel');
+        const tag = document.createElement('span');
+        tag.className = 'reel-tag';
+        tag.textContent = String(reelIndex + 1).padStart(2, '0') + ' / ' + String(reelTotal).padStart(2, '0');
+        const grain = document.createElement('span');
+        grain.className = 'reel-grain';
+        grain.setAttribute('aria-hidden', 'true');
         const player = document.createElement('video');
         player.src = video.file;
         player.controls = true;
         player.playsInline = true;
         player.preload = 'metadata';
         player.className = 'video-file';
-        frame.append(player);
-        figure.append(frame);
-        const dl = document.createElement('a');
-        dl.className = 'video-dl';
-        dl.href = video.file;
-        dl.download = video.file.split('/').pop();
-        dl.textContent = 'Download reel';
-        figure.append(dl);
+        player.controlsList = 'nodownload noremoteplayback';
+        player.disablePictureInPicture = true;
+        player.addEventListener('contextmenu', (e) => e.preventDefault());
+        frame.append(player, grain);
+        figure.append(tag, frame);
+        reelIndex++;
         if (video.title) {
           const caption = document.createElement('figcaption');
           caption.textContent = video.title;

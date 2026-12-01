@@ -582,6 +582,30 @@ img, svg { display: block; }
   background: var(--ink); color: var(--wall); text-decoration: none; font-weight: 700;
 }
 .video-dl:hover { opacity: 0.85; }
+/* Reels: a film-strip frame with sprocket edges, chapter number, grain, and a gentle tilt. */
+.video.is-reel { position: relative; }
+.video.is-reel .video-frame { background: #0b0b0a; padding: 0 22px; box-sizing: border-box; }
+.video.is-reel .video-frame::before,
+.video.is-reel .video-frame::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 22px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, #0b0b0a 0 12px, #292a29 12px 22px);
+}
+.video.is-reel .video-frame::before { left: 0; }
+.video.is-reel .video-frame::after { right: 0; }
+.reel-tag {
+  position: absolute; top: 12px; left: 14px; z-index: 3; pointer-events: none;
+  font-family: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.reel-grain {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.video.is-reel .video-file { z-index: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .video.is-reel .video-frame { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); transform-style: preserve-3d; }
+  .video.is-reel:hover .video-frame { transform: perspective(900px) translateY(-4px) rotateX(2deg) rotateY(-3deg); }
+}
 .video figcaption {
   padding-top: 10px;
   color: var(--ink-soft);
