@@ -557,11 +557,121 @@
 
   /* ------------------------------------------------------------ videos */
 
+  // Reels as a feature: a large outlined numeral, the logo's slash sweeping across,
+  // a wipe between reels, and a slight tilt that follows the cursor.
+  function renderSpotlight(view) {
+    const reduce = reduceMotion.matches;
+    gallery.className = 'videos spotlight';
+    const wrap = document.createElement('div');
+    wrap.className = 'spot-wrap';
+    const numeral = document.createElement('span');
+    numeral.className = 'spot-numeral';
+    numeral.setAttribute('aria-hidden', 'true');
+    const numDigits = document.createElement('span');
+    numDigits.className = 'spot-num-inner';
+    numeral.append(numDigits);
+    const slash = document.createElement('span');
+    slash.className = 'spot-slash';
+    slash.setAttribute('aria-hidden', 'true');
+    const stage = document.createElement('div');
+    stage.className = 'spot-stage';
+    const player = document.createElement('video');
+    player.className = 'video-file';
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+    player.controlsList = 'nodownload noremoteplayback';
+    player.disablePictureInPicture = true;
+    player.addEventListener('contextmenu', (e) => e.preventDefault());
+    stage.append(player);
+    wrap.append(numeral, slash, stage);
+    const title = document.createElement('p');
+    title.className = 'spot-title';
+    const rail = document.createElement('div');
+    rail.className = 'spot-rail';
+    rail.setAttribute('role', 'group');
+    rail.setAttribute('aria-label', 'Choose a reel');
+    const picks = view.videos.map((video, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'spot-pick';
+      b.setAttribute('aria-pressed', 'false');
+      const n = document.createElement('span');
+      n.className = 'spot-n';
+      n.textContent = String(i + 1).padStart(2, '0');
+      const label = document.createElement('span');
+      label.className = 'spot-t';
+      label.textContent = video.title || 'Reel ' + (i + 1);
+      b.append(n, label);
+      b.addEventListener('click', () => choose(i));
+      return b;
+    });
+    rail.append(...picks);
+
+    let current = -1;
+    function choose(i) {
+      if (i === current) return;
+      const first = current < 0;
+      current = i;
+      const v = view.videos[i];
+      numDigits.textContent = String(i + 1).padStart(2, '0');
+      title.textContent = v.title || '';
+      kicker.textContent = 'Now playing · ' + String(i + 1).padStart(2, '0') + ' of ' + String(view.videos.length).padStart(2, '0');
+      picks.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+      if (!first && !reduce) {
+        title.animate([
+          { opacity: 0, transform: 'translateY(18px)', filter: 'blur(6px)' },
+          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0)' },
+        ], { duration: 650, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+        kicker.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
+        picks.forEach((b, n) => {
+          if (n === i) b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(0)' }],
+            { duration: 500, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+        });
+      }
+      player.pause();
+      player.src = v.file;
+      player.load();
+      if (!first && !reduce) {
+        stage.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+          { duration: 700, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+        slash.animate([
+          { transform: 'rotate(14deg) translateX(-160%)', opacity: 0 },
+          { transform: 'rotate(14deg) translateX(0)', opacity: 1, offset: 0.5 },
+          { transform: 'rotate(14deg) translateX(160%)', opacity: 0 },
+        ], { duration: 950, easing: 'ease-in-out' });
+        numeral.animate([
+          { opacity: 0, transform: 'scale(1.14)' },
+          { opacity: 1, transform: 'scale(1)' },
+        ], { duration: 900, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+      }
+    }
+    if (!reduce) {
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.transform = 'perspective(1000px) rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg)';
+      });
+      stage.addEventListener('pointerleave', () => { stage.style.transform = ''; });
+    }
+    const info = document.createElement('div');
+    info.className = 'spot-info';
+    const kicker = document.createElement('p');
+    kicker.className = 'spot-kicker';
+    kicker.textContent = 'Now playing · 01 of ' + String(view.videos.length).padStart(2, '0');
+    info.append(kicker, title, rail);
+    gallery.append(wrap, info);
+    choose(0);
+  }
+
   function renderVideos(view, direction) {
     const animate = Boolean(direction) && !reduceMotion.matches;
     gallery.className = 'videos';
     gallery.style.height = '';
     gallery.replaceChildren();
+    if (view.videos.length && view.videos.every((v) => v.file)) { renderSpotlight(view); return; }
     const reelTotal = view.videos.filter((v) => v.file).length;
     let reelIndex = 0;
     for (const [index, video] of view.videos.entries()) {

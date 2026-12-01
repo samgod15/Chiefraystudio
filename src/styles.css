@@ -584,14 +584,7 @@ img, svg { display: block; }
 .video-dl:hover { opacity: 0.85; }
 /* Reels: a film-strip frame with sprocket edges, chapter number, grain, and a gentle tilt. */
 .video.is-reel { position: relative; }
-.video.is-reel .video-frame { background: #0b0b0a; padding: 0 22px; box-sizing: border-box; }
-.video.is-reel .video-frame::before,
-.video.is-reel .video-frame::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 22px; z-index: 2; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, #0b0b0a 0 12px, #292a29 12px 22px);
-}
-.video.is-reel .video-frame::before { left: 0; }
-.video.is-reel .video-frame::after { right: 0; }
+.video.is-reel .video-frame { background: #0b0b0a; }
 .reel-tag {
   position: absolute; top: 12px; left: 14px; z-index: 3; pointer-events: none;
   font-family: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: 0.08em;
@@ -605,6 +598,87 @@ img, svg { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .video.is-reel .video-frame { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); transform-style: preserve-3d; }
   .video.is-reel:hover .video-frame { transform: perspective(900px) translateY(-4px) rotateX(2deg) rotateY(-3deg); }
+}
+.videos.spotlight {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(36px, 6vw, 110px);
+}
+@media (max-width: 860px) {
+  .videos.spotlight { grid-template-columns: 1fr; justify-items: center; }
+  .spot-info { text-align: center; justify-items: center; }
+  .spot-numeral { left: 50%; font-size: clamp(200px, 60vw, 380px); }
+  .spot-rail { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+.spot-wrap { position: relative; isolation: isolate; justify-self: center; width: min(100%, calc(74vh * 9 / 16)); }
+.spot-wrap::before {
+  content: ""; position: absolute; inset: -12% -18%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(238, 106, 67, 0.22), rgba(238, 106, 67, 0) 70%);
+  filter: blur(24px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot-wrap { animation: spot-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes spot-rise { from { opacity: 0; transform: translateY(28px); } }
+}
+.spot-numeral {
+  position: absolute; left: 150%; top: 50%; z-index: 0; pointer-events: none; user-select: none;
+  translate: -50% -50%; line-height: 0;
+  font-family: var(--brand); font-weight: 700; font-size: clamp(300px, 40vw, 520px);
+}
+.spot-num-inner {
+  display: block; line-height: 0.8;
+  color: transparent; -webkit-text-stroke: 3px rgba(238, 106, 67, 1);
+  filter: drop-shadow(0 0 24px rgba(238, 106, 67, 0.55));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot-num-inner { animation: spot-num-drift 7s ease-in-out infinite alternate; }
+  @keyframes spot-num-drift {
+    from { transform: translateY(-16px) rotate(-2.5deg); filter: drop-shadow(0 0 18px rgba(238, 106, 67, 0.35)); }
+    to   { transform: translateY(16px) rotate(2.5deg);  filter: drop-shadow(0 0 40px rgba(238, 106, 67, 0.7)); }
+  }
+}
+.spot-slash {
+  position: absolute; top: -10%; bottom: -10%; left: 50%; width: 3px; margin-left: -1.5px; z-index: 0;
+  background: var(--accent); transform: rotate(14deg); pointer-events: none; opacity: 0;
+}
+.spot-stage {
+  position: relative; z-index: 1; aspect-ratio: 9 / 16; background: #0b0b0a; overflow: hidden;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8);
+  transition: transform 0.35s ease-out; will-change: transform;
+}
+.spot-info { position: relative; z-index: 2; display: grid; gap: 18px; justify-items: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .spot-info > * { animation: spot-text-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .spot-info > .spot-title { animation-delay: 0.12s; }
+  .spot-info > .spot-rail { animation-delay: 0.26s; }
+  .spot-rail .spot-pick { animation: spot-text-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .spot-rail .spot-pick:nth-child(2) { animation-delay: 0.34s; }
+  .spot-rail .spot-pick:nth-child(3) { animation-delay: 0.42s; }
+  @keyframes spot-text-in { from { opacity: 0; transform: translateY(16px); } }
+}
+.spot-kicker {
+  margin: 0; color: var(--accent); font-family: var(--brand); font-weight: 700;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.spot-title {
+  margin: 0; font-family: var(--brand); font-weight: 700;
+  font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.02em;
+}
+.spot-rail { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; }
+.spot-pick {
+  display: flex; align-items: baseline; gap: 12px; padding: 6px 0; background: none; border: 0; cursor: pointer;
+  color: var(--ink-soft); font-family: var(--brand);
+}
+.spot-pick:hover, .spot-pick[aria-pressed="true"] { color: var(--ink); }
+.spot-n { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; }
+.spot-t { position: relative; font-weight: 700; font-size: clamp(18px, 2vw, 24px); }
+.spot-t::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.spot-pick[aria-pressed="true"] .spot-t::after { transform: scaleX(1); }
+.spot-pick:focus-visible { outline: 2px solid var(--ray); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .spot-stage, .spot-t::after { transition: none; }
 }
 .video figcaption {
   padding-top: 10px;
@@ -1148,4 +1222,23 @@ select.cp-input option { background: var(--wall-deep); color: var(--ink); }
   .about, .contact { grid-template-columns: 1fr; }
   .lb-nav { top: 56px; bottom: 72px; width: 30vw; opacity: 0.55; }
   .lb-nav svg { width: 22px; height: 22px; }
+}
+
+/* The page colour comes from <html>, so <body> stays transparent and the glow shows. */
+html body { background: none !important; }
+
+/* Floating light over every page: soft coral and grey glows that drift slowly behind the content. */
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(closest-side at 22% 30%, rgba(238, 106, 67, 0.42), rgba(238, 106, 67, 0) 70%),
+    radial-gradient(closest-side at 80% 65%, rgba(138, 138, 134, 0.26), rgba(138, 138, 134, 0) 70%),
+    radial-gradient(closest-side at 55% 92%, rgba(238, 106, 67, 0.2), rgba(238, 106, 67, 0) 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before { animation: float-light 9s ease-in-out infinite alternate; }
+}
+@keyframes float-light {
+  from { transform: translate(-12vw, -6vh) scale(1); }
+  to { transform: translate(12vw, 6vh) scale(1.15); }
 }
