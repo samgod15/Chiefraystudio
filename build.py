@@ -702,6 +702,7 @@ def build():
         "description": config.get("description", ""),
         "url": (site_url or "") + "/",
         "image": (site_url or "") + "/og.jpg",
+        "logo": (site_url or "") + "/icon-192.png",
         "founder": {"@type": "Person", "name": "Sam"},
         "knowsAbout": ["Food photography", "Business photography", "Portrait photography",
                        "Real estate photography", "Videography"],
