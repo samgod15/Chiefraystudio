@@ -43,7 +43,7 @@
 
   <main>
     <section class="hero" aria-labelledby="site-title">
-      <h1 class="wordmark" id="site-title">{{logo_svg}}</h1>
+      <h1 class="wordmark" id="site-title">{{logo_svg}}<span class="sr-only">{{h1_text}}</span></h1>
       <p class="tagline">{{tagline}}</p>
       <nav class="paths" id="nav-paths" aria-label="Photo categories" data-nav-list></nav>
     </section>
@@ -84,7 +84,7 @@
 
   <section class="p-band" aria-labelledby="p-recent-title">
     <h2 id="p-recent-title">Recent work</h2>
-    <div class="p-recent" id="p-recent"></div>
+    <div class="p-recent" id="p-recent">{{recent_html}}</div>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-title">

@@ -362,6 +362,10 @@ def collect(config):
     return categories, jobs
 
 
+def work_slug(roll):
+    return roll["id"].removeprefix("story-")
+
+
 def render(template, values):
     return re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: values.get(m.group(1), ""), template)
 
@@ -426,7 +430,7 @@ def build():
 
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(SRC, DIST, ignore=shutil.ignore_patterns("index.html", "contact.html", "service.html", "share-logo.png", ".*"))
+    shutil.copytree(SRC, DIST, ignore=shutil.ignore_patterns("index.html", "contact.html", "service.html", "work.html", "share-logo.png", ".*"))
 
     data_categories, all_photos, used = [], [], set()
     gps_files = []
@@ -730,6 +734,12 @@ def build():
     page = render((SRC / "index.html").read_text(encoding="utf-8"), {
         "title": esc(seo_title),
         "jsonld": jsonld(business),
+        "logo_svg": logo_svg.replace('role="img" aria-labelledby="logo-title"', 'aria-hidden="true" focusable="false"'),
+        "h1_text": esc(f"{name}: photographer and videographer in {city}, {region}" if city else name),
+        "recent_html": "".join(
+            f'<a href="work/{esc(work_slug(r))}/"><img src="{esc(r["cover"])}" alt="{esc((r["client"] or r["title"]) + " photo shoot")}" loading="lazy">'
+            f'<span>{esc(r["title"])}</span><small>{esc(" · ".join(x for x in (r["client"], r["place"]) if x))}</small></a>'
+            for r in data_rolls[:2]),
         "name": esc(name),
         "description": esc(config.get("description", "")),
         "tagline": esc(config.get("tagline", "")),
@@ -815,7 +825,7 @@ def build():
         photos_html = (f'<div class="sv-photos{" one" if len(figs) == 1 else ""}">{"".join(figs)}</div>'
                        if figs else "")
         story = next((r for r in data_rolls if r["id"] == pg.get("story")), None)
-        story_btn = (f'<a class="p-btn ghost" href="../#/{esc(story["id"])}">See the {esc(story["client"] or story["title"])} shoot</a>'
+        story_btn = (f'<a class="p-btn ghost" href="../work/{esc(work_slug(story))}/">See the {esc(story["client"] or story["title"])} shoot</a>'
                       if story else "")
         faq = [f for f in pg.get("faq", []) if f.get("q") and f.get("a")]
         faq_html = "".join(
@@ -862,16 +872,82 @@ def build():
         (DIST / pg["slug"]).mkdir(exist_ok=True)
         (DIST / pg["slug"] / "index.html").write_text(html_out, encoding="utf-8")
 
+    # Client work: one crawlable page per story, e.g. /work/alibaba-fade-trends/.
+    for r in data_rolls:
+        slug = work_slug(r)
+        url = f"{site_url}/work/{slug}/"
+        who = r["client"] or r["title"]
+        place = r["place"]
+        page_title = f"{who} photo shoot" + (f" in {place}" if place else "") + f" | {name}"
+        desc = (r["story"][0] if r["story"] else f"Photos for {who}.")
+        if len(desc) > 155:
+            desc = desc[:152].rsplit(" ", 1)[0] + "..."
+        figs = "".join(
+            f'<figure><a href="../../{esc(p["f"])}"><img src="../../{esc(p["g"])}" width="{p["w"]}" height="{p["h"]}" '
+            f'loading="lazy" decoding="async" alt="{esc(p["alt"])}"></a></figure>' for p in r["photos"])
+        facts = []
+        if r["client"]:
+            link = r.get("link")
+            facts.append(f'<li>Client: <a href="{esc(link)}" rel="noopener">{esc(r["client"])}</a></li>' if link
+                         else f"<li>Client: {esc(r['client'])}</li>")
+        if place:
+            facts.append(f"<li>Location: {esc(place)}</li>")
+        if r.get("date"):
+            facts.append(f"<li>Date: {esc(r['date'])}</li>")
+        if r.get("delivered"):
+            facts.append(f"<li>Delivered: {esc(r['delivered'])}</li>")
+        if r.get("shot"):
+            facts.append(f"<li>Shot on: {esc(', '.join(r['shot']))}</li>")
+        work_ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": page_title.split(" | ")[0],
+                   "url": url, "description": desc, "creator": {"@id": (site_url or "") + "/#business"},
+                   "image": [f"{site_url}/{p['f']}" for p in r["photos"][:6]]}
+        if r["client"]:
+            work_ld["about"] = {"@type": "LocalBusiness", "name": r["client"]}
+            if r.get("link"):
+                work_ld["about"]["sameAs"] = r["link"]
+        if place:
+            work_ld["locationCreated"] = {"@type": "Place", "name": place}
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{site_url}/"},
+            {"@type": "ListItem", "position": 2, "name": r["title"], "item": url}]}
+        html_out = render((SRC / "work.html").read_text(encoding="utf-8"), {
+            "page_title": esc(page_title), "page_description": esc(desc), "name": esc(name),
+            "nav_label": esc(r["title"]), "h1": esc(r["title"]),
+            "intro_html": f'<div class="sv-story">{"".join(f"<p>{esc(p)}</p>" for p in r["story"])}</div>',
+            "meta_line": esc(" · ".join(x for x in (who, place, r.get("date", "")) if x)),
+            "photos_html": f'<div class="sv-photos{" one" if len(r["photos"]) == 1 else ""}">{figs}</div>',
+            "bullets_html": "".join(facts),
+            "story_link": f'<a class="p-btn ghost" href="../../#/{esc(r["id"])}">Open in the gallery</a>',
+            "other_links": "".join(f'<li><a href="../../{esc(o["slug"])}/">{esc(o.get("nav") or o["h1"])}</a></li>' for o in pages),
+            "mark_svg": mark_svg, "theme_toggle": THEME_TOGGLE, "og_tags": og_tags_for("../../"),
+            "canonical": (f'<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">' if site_url else ""),
+            "jsonld": jsonld(work_ld) + "\n" + jsonld(crumbs),
+            "year": str(date.today().year), "version": version.hexdigest()[:8],
+        })
+        (DIST / "work" / slug).mkdir(parents=True, exist_ok=True)
+        (DIST / "work" / slug / "index.html").write_text(html_out, encoding="utf-8")
+
     # Sitemap and robots.txt so Google finds every page.
     if site_url:
         today = date.today().isoformat()
-        urls = [f"{site_url}/"] + [f"{site_url}/{pg['slug']}/" for pg in pages]
+        def page_imgs(refs):
+            return [f"{site_url}/{p['f']}" for p in refs]
+        home_imgs = page_imgs([p for c in data_categories for p in c["photos"]])
+        entries = [(f"{site_url}/", home_imgs)]
+        for pg in pages:
+            refs = [by_path[r.lower()] for r in pg.get("photos", []) if r.lower() in by_path]
+            entries.append((f"{site_url}/{pg['slug']}/", page_imgs(refs)))
+        for r in data_rolls:
+            entries.append((f"{site_url}/work/{work_slug(r)}/", page_imgs(r["photos"])))
         if has_contact_page:
-            urls.append(f"{site_url}/contact/")
+            entries.append((f"{site_url}/contact/", []))
         (DIST / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+            + "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{today}</lastmod>"
+                      + "".join(f"<image:image><image:loc>{esc(i)}</image:loc></image:image>" for i in imgs)
+                      + "</url>\n" for u, imgs in entries)
             + "</urlset>\n", encoding="utf-8")
         (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n",
                                          encoding="utf-8")

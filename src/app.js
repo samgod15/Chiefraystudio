@@ -31,7 +31,7 @@
 
   // Home page "Recent work": the first two stories, linked to their pages.
   const recent = document.getElementById('p-recent');
-  if (recent) {
+  if (recent && !recent.children.length) {
     for (const st of stories.slice(0, 2)) {
       const a = document.createElement('a');
       a.href = '#/' + st.id;
