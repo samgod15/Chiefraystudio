@@ -55,6 +55,10 @@ Click `site.json` on GitHub, then the pencil icon, edit, and commit. The site re
 | `nav_style` | How categories are shown: `"path"` (big /street /people words under the logo), `"covers"` (a photo card per category) or `"index"` (a list beside the gallery). |
 | `show_camera_settings` | Shows camera, lens, focal length, aperture, shutter and ISO under each photo in the viewer (read from the photo's metadata, so keep camera info when you export). `false` to hide. |
 | `categories` | Rename a tab with `label`, or add a category: add a line here and create the matching folder under `photos/`. Add `"cover": "03-gastown.jpg"` to pick the photo on that category's cover card (otherwise the first photo is used). |
+| `seo_title` | The page title Google shows for your homepage. Keep the service and city in it. |
+| `city`, `region`, `areas_served` | Where you're based and the cities you serve. Used in Google's business data and on the service pages. Never put your street address here. |
+| `pages` | Service pages such as `/food-photography/`. Each has its own title, description, intro, photos (paths under `photos/`), FAQ and an optional `story` link. Add one to rank for a new kind of shoot. |
+| `reels[].poster` | A still (`reel-1.jpg` in `reels/`) shown before a reel plays and on the Video tab. |
 | `videos` | YouTube links, e.g. `{ "url": "https://youtu.be/XXXX", "title": "Promo reel" }`. Adds a Video tab. Shorts links show as vertical. |
 
 ## The contact page

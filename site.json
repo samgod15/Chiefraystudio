@@ -1,59 +1,254 @@
 {
   "name": "Chief Ray Studio",
-  "tagline": "Photography and video by Sam, based in British Columbia.",
-  "description": "Street, portrait, landscape and commercial photography and video by Sam, based in British Columbia.",
+  "tagline": "Photo and video by Sam, based in Port Coquitlam and serving the Tri-Cities and Lower Mainland.",
+  "seo_title": "Photographer & Videographer in Port Coquitlam | Chief Ray Studio",
+  "description": "Food, business, portrait and real estate photography and short video in Port Coquitlam, Coquitlam and Port Moody. Edited and ready to use. Get a quote.",
+  "city": "Port Coquitlam",
+  "region": "BC",
+  "areas_served": [
+    "Port Coquitlam",
+    "Coquitlam",
+    "Port Moody",
+    "Pitt Meadows",
+    "Maple Ridge",
+    "Burnaby",
+    "New Westminster",
+    "Vancouver"
+  ],
   "site_url": "https://chiefraystudio.com",
-
   "email": "hello@chiefraystudio.com",
   "instagram": "chiefraystudio",
   "phone": "",
-
   "about": [
-    "I'm Sam, a photographer and videographer based in British Columbia. I shoot street photos downtown, portraits and landscapes, and I work with local businesses on photos and short videos they can actually use.",
+    "I'm Sam, a photographer and videographer based in Port Coquitlam, BC. I shoot street photos downtown, portraits and landscapes, and I work with local businesses on photos and short videos they can actually use.",
     "If you need listing photos, menu shots or a promo reel, send me a message with what you have in mind and when you need it."
   ],
   "services": [
-    "Real estate photos and video",
     "Food and menu photography",
-    "Portraits",
+    "Business and brand content",
+    "Portraits and headshots",
+    "Real estate photos and video",
     "Events"
   ],
-
   "contact_form": {
     "web3forms_key": "fab16282-8ae0-4341-9dbf-82554ad75246",
     "reply_time": "within a day",
     "booking_note": "Booking a few shoots at a portfolio rate this season.",
-    "shoot_types": ["Real estate", "Food and menus", "Portraits", "Events", "Video", "Something else"],
-    "budgets": ["Not sure yet", "Under $250", "$250 to $500", "$500 to $1,000", "Over $1,000"]
+    "shoot_types": [
+      "Real estate",
+      "Food and menus",
+      "Portraits",
+      "Events",
+      "Video",
+      "Something else"
+    ],
+    "budgets": [
+      "Not sure yet",
+      "Under $250",
+      "$250 to $500",
+      "$500 to $1,000",
+      "Over $1,000"
+    ]
   },
   "faq": [
-    { "q": "How does pricing work?", "a": "Every shoot is quoted on what you need: time on location, how many edited photos, and whether you want video. Send a message and I'll reply with a quote." },
-    { "q": "Where do you shoot?", "a": "Anywhere in the Lower Mainland. Further out is fine too; travel may be added to the quote." },
-    { "q": "How fast will I get my photos?", "a": "Usually within a week of the shoot. If you need them sooner, ask and I'll tell you what's possible." },
-    { "q": "How many photos will I get?", "a": "It depends on the shoot, and your quote spells it out. Every photo you get is fully edited." },
-    { "q": "Can I use the photos for my business?", "a": "Yes: on your website, social media, menus and listings. For print ads or anything else, mention it in your message." },
-    { "q": "Do you shoot video too?", "a": "Yes. Short promo videos, reels and property walkthroughs." }
+    {
+      "q": "How does pricing work?",
+      "a": "Every shoot is quoted on what you need: time on location, how many edited photos, and whether you want video. Send a message and I'll reply with a quote."
+    },
+    {
+      "q": "Where do you shoot?",
+      "a": "Anywhere in the Lower Mainland. Further out is fine too; travel may be added to the quote."
+    },
+    {
+      "q": "How fast will I get my photos?",
+      "a": "Usually within a week of the shoot. If you need them sooner, ask and I'll tell you what's possible."
+    },
+    {
+      "q": "How many photos will I get?",
+      "a": "It depends on the shoot, and your quote spells it out. Every photo you get is fully edited."
+    },
+    {
+      "q": "Can I use the photos for my business?",
+      "a": "Yes: on your website, social media, menus and listings. For print ads or anything else, mention it in your message."
+    },
+    {
+      "q": "Do you shoot video too?",
+      "a": "Yes. Short promo videos, reels and property walkthroughs."
+    }
   ],
-
   "nav_style": "path",
   "motion": true,
   "show_camera_settings": true,
   "share_image": "logo",
   "share_photo": "",
-
   "categories": [
-    { "folder": "street", "label": "Street" },
-    { "folder": "people", "label": "People" },
-    { "folder": "landscapes", "label": "Landscapes" },
-    { "folder": "business", "label": "Business" },
-    { "folder": "bw", "label": "B&W" },
-    { "folder": "film", "label": "Film" }
+    {
+      "folder": "street",
+      "label": "Street"
+    },
+    {
+      "folder": "people",
+      "label": "People"
+    },
+    {
+      "folder": "landscapes",
+      "label": "Landscapes"
+    },
+    {
+      "folder": "business",
+      "label": "Business"
+    },
+    {
+      "folder": "bw",
+      "label": "B&W"
+    },
+    {
+      "folder": "film",
+      "label": "Film"
+    }
   ],
-
   "videos": [],
   "reels": [
-    { "file": "reel-1.mp4", "title": "Fresh Off the Chair", "vertical": true },
-    { "file": "reel-3.mp4", "title": "Hands Don't Lie", "vertical": true },
-    { "file": "reel-2.mp4", "title": "Clean Lines, Sharp Week", "vertical": true }
+    {
+      "file": "reel-1.mp4",
+      "title": "Fresh Off the Chair",
+      "vertical": true,
+      "poster": "reel-1.jpg"
+    },
+    {
+      "file": "reel-3.mp4",
+      "title": "Hands Don't Lie",
+      "vertical": true,
+      "poster": "reel-3.jpg"
+    },
+    {
+      "file": "reel-2.mp4",
+      "title": "Clean Lines, Sharp Week",
+      "vertical": true,
+      "poster": "reel-2.jpg"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "food-photography",
+      "nav": "Food and menus",
+      "title": "Food Photographer in Port Coquitlam | Chief Ray Studio",
+      "h1": "Food and menu photography in Port Coquitlam",
+      "description": "Menu photos, dish shots and short social videos for restaurants, cafés and breweries in Port Coquitlam, Coquitlam and Port Moody. Shot by a working line cook.",
+      "intro": [
+        "I'm Sam, and I cook on the line at a brewery in Port Coquitlam. I know how fast a plate dies under the pass, so I shoot food the way a kitchen runs: set up before service, plate fresh, shoot fast.",
+        "I shoot menu photos, dish close-ups and short vertical videos for Instagram, TikTok and delivery apps for restaurants, cafés, breweries and food trucks across the Tri-Cities."
+      ],
+      "bullets": [
+        "Menu and delivery-app photos, cropped for each platform",
+        "Single-dish hero shots and table spreads",
+        "Short vertical reels of plating and service",
+        "Fully edited, colour-corrected and ready to post"
+      ],
+      "photos": [
+        "stories/01-patina-gavins-feature/01-IMG_5963.jpg"
+      ],
+      "story": "story-patina-gavins-feature",
+      "faq": [
+        {
+          "q": "Do you shoot during service?",
+          "a": "I can, but the best results come from a short slot before or between services, with a cook plating each dish fresh."
+        },
+        {
+          "q": "Which restaurants do you work with?",
+          "a": "Restaurants, cafés, breweries and food trucks in Port Coquitlam, Coquitlam, Port Moody and the rest of the Lower Mainland."
+        },
+        {
+          "q": "How much does a food shoot cost?",
+          "a": "Every shoot is quoted on time on location, the number of edited photos and whether you want video. I'm booking a few shoots at a portfolio rate this season."
+        }
+      ]
+    },
+    {
+      "slug": "business-photography",
+      "nav": "Business and brand",
+      "title": "Business Photo & Video in Coquitlam and Port Coquitlam | Chief Ray Studio",
+      "h1": "Business photos and reels in the Tri-Cities",
+      "description": "Brand photos, staff portraits and short promo reels for local shops and service businesses in Port Coquitlam, Coquitlam and Port Moody.",
+      "intro": [
+        "Photos and short videos for local businesses that need fresh content for their website, Google profile and Instagram: the space, the people and the work being done.",
+        "Recent work includes a full shoot and three promo reels for Alibaba Fade & Trends Co., a barbershop in Coquitlam."
+      ],
+      "bullets": [
+        "Shop, studio and storefront photos",
+        "Owner and staff portraits",
+        "Hands-at-work and product detail shots",
+        "Short vertical promo reels with captions"
+      ],
+      "photos": [
+        "stories/02-alibaba-fade-trends/AlibabaFadeTrends-17-2400.jpg",
+        "stories/02-alibaba-fade-trends/AlibabaFadeTrends-01-2400.jpg",
+        "stories/02-alibaba-fade-trends/AlibabaFadeTrends-08-2400.jpg",
+        "stories/02-alibaba-fade-trends/AlibabaFadeTrends-16-2400.jpg"
+      ],
+      "story": "story-alibaba-fade-trends",
+      "faq": [
+        {
+          "q": "What do I get?",
+          "a": "Fully edited photos and, if you want them, short vertical reels sized for Instagram and TikTok. Your quote lists exactly how many."
+        },
+        {
+          "q": "Can I use the photos on my website and Google profile?",
+          "a": "Yes: your website, Google Business Profile, social media and listings. For print ads, mention it in your message."
+        }
+      ]
+    },
+    {
+      "slug": "portrait-photography",
+      "nav": "Portraits",
+      "title": "Portrait & Headshot Photographer in Port Coquitlam | Chief Ray Studio",
+      "h1": "Portraits and headshots in Port Coquitlam",
+      "description": "Headshots, personal branding and creative portraits in Port Coquitlam, Coquitlam and Port Moody, at your workplace or on location.",
+      "intro": [
+        "Headshots and personal-branding portraits for business owners, staff and creatives, shot at your workplace or on location around the Tri-Cities.",
+        "I bring my own lights, so the shoot works in a shop, an office or outdoors."
+      ],
+      "bullets": [
+        "Professional headshots for LinkedIn and websites",
+        "Personal-branding portraits at your workplace",
+        "Creative portraits on location",
+        "Every photo retouched and colour-corrected"
+      ],
+      "photos": [
+        "stories/02-alibaba-fade-trends/AlibabaFadeTrends-14-2400.jpg",
+        "stories/02-alibaba-fade-trends/AlibabaFadeTrends-11-2400.jpg",
+        "stories/02-alibaba-fade-trends/AlibabaFadeTrends-07-2400.jpg"
+      ],
+      "faq": [
+        {
+          "q": "Where do we shoot?",
+          "a": "At your workplace or a location we pick together, anywhere in the Lower Mainland. Travel may be added for further out."
+        }
+      ]
+    },
+    {
+      "slug": "real-estate-photography",
+      "nav": "Real estate",
+      "title": "Real Estate Photography & Video in Port Coquitlam | Chief Ray Studio",
+      "h1": "Real estate photos and walkthrough video",
+      "description": "Listing photos and short walkthrough videos for realtors and homeowners in Port Coquitlam, Coquitlam and Port Moody. Booking first listings at a portfolio rate.",
+      "intro": [
+        "Listing photos and short walkthrough videos for realtors and homeowners in Port Coquitlam, Coquitlam, Port Moody and nearby.",
+        "I'm building my real estate portfolio now, so I'm booking a few first listings at a portfolio rate. Send the address and listing date and I'll reply with a quote."
+      ],
+      "bullets": [
+        "Bright, straight-lined interior and exterior photos",
+        "Short vertical walkthrough reels for Instagram and MLS links",
+        "Wide-angle coverage with a Tamron 11-20mm lens",
+        "Delivered sized for MLS and social media"
+      ],
+      "photos": [],
+      "faq": [
+        {
+          "q": "How fast do I get the photos?",
+          "a": "Usually within a few days. If you have a listing date, tell me and I'll tell you what's possible."
+        }
+      ]
+    }
   ]
 }

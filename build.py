@@ -426,7 +426,7 @@ def build():
 
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(SRC, DIST, ignore=shutil.ignore_patterns("index.html", "contact.html", "share-logo.png", ".*"))
+    shutil.copytree(SRC, DIST, ignore=shutil.ignore_patterns("index.html", "contact.html", "service.html", "share-logo.png", ".*"))
 
     data_categories, all_photos, used = [], [], set()
     gps_files = []
@@ -449,13 +449,22 @@ def build():
             shutil.copyfile(CACHE / f"{digest}-g.webp", out_dir / f"{name}-g.webp")
             shutil.copyfile(CACHE / f"{digest}-f.webp", out_dir / f"{name}-f.webp")
             title = title_from_filename(path.stem)
+            story_meta = cat.get("roll") or {}
+            if story_meta and title and re.search(r"\d{2,}", strip_order_prefix(path.stem)):
+                title = None  # e.g. "AlibabaFadeTrends-01-2400" is a file name, not a caption
+            if story_meta:
+                who = story_meta.get("client") or story_meta.get("title") or cat["label"]
+                where = story_meta.get("place", "")
+                default_alt = f"{who}{', ' + where if where else ''}, photo {len(photos) + 1} by Chief Ray Studio"
+            else:
+                default_alt = f"{cat['label']} photo {len(photos) + 1} by Chief Ray Studio"
             photo = {
                 "id": f"{cat['id']}-{slug}",
                 "g": f"img/{cat['id']}/{name}-g.webp",
                 "f": f"img/{cat['id']}/{name}-f.webp",
                 "w": meta["w"], "h": meta["h"],
                 "c": meta["c"],
-                "alt": title or f"{cat['label']} photo {len(photos) + 1}",
+                "alt": title or default_alt,
             }
             if title:
                 photo["t"] = title
@@ -569,8 +578,15 @@ def build():
             continue
         (DIST / "reels").mkdir(exist_ok=True)
         shutil.copyfile(ROOT / "reels" / name, DIST / "reels" / name)
-        reels.append({"file": "reels/" + name, "title": item.get("title", ""),
-                      "vertical": bool(item.get("vertical"))})
+        reel = {"file": "reels/" + name, "title": item.get("title", ""),
+                "vertical": bool(item.get("vertical"))}
+        poster = Path(str(item.get("poster") or "")).name
+        if poster and (ROOT / "reels" / poster).is_file():
+            shutil.copyfile(ROOT / "reels" / poster, DIST / "reels" / poster)
+            reel["poster"] = "reels/" + poster
+        elif poster:
+            warn(f"couldn't find reels/{poster} (the poster for {name})")
+        reels.append(reel)
 
     # Share image for link previews.
     share = None
@@ -673,8 +689,46 @@ def build():
     for f in ("styles.css", "app.js", "contact.js", "theme.js", "motion.js", "logo.svg"):
         version.update((SRC / f).read_bytes())
 
+    seo_title = str(config.get("seo_title") or name)
+    city = str(config.get("city") or "").strip()
+    region = str(config.get("region") or "").strip()
+    areas = [a for a in config.get("areas_served", []) if a]
+    pages = [pg for pg in config.get("pages", []) if pg.get("slug")]
+    business = {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": (site_url or "") + "/#business",
+        "name": name,
+        "description": config.get("description", ""),
+        "url": (site_url or "") + "/",
+        "image": (site_url or "") + "/og.jpg",
+        "founder": {"@type": "Person", "name": "Sam"},
+        "knowsAbout": ["Food photography", "Business photography", "Portrait photography",
+                       "Real estate photography", "Videography"],
+    }
+    if email:
+        business["email"] = email
+    if phone:
+        business["telephone"] = phone
+    if city:
+        business["address"] = {"@type": "PostalAddress", "addressLocality": city,
+                               "addressRegion": region, "addressCountry": "CA"}
+    if areas:
+        business["areaServed"] = [{"@type": "City", "name": a} for a in areas]
+    if insta:
+        business["sameAs"] = [f"https://www.instagram.com/{insta}/"]
+    if pages:
+        business["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Photo and video services",
+            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service",
+                "name": pg.get("nav") or pg["h1"], "url": f"{site_url}/{pg['slug']}/"}} for pg in pages]}
+
+    def jsonld(obj):
+        text = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        return f'<script type="application/ld+json">{text}</script>'
+
     page = render((SRC / "index.html").read_text(encoding="utf-8"), {
-        "title": esc(name),
+        "title": esc(seo_title),
+        "jsonld": jsonld(business),
         "name": esc(name),
         "description": esc(config.get("description", "")),
         "tagline": esc(config.get("tagline", "")),
@@ -728,6 +782,7 @@ def build():
             "mark_svg": mark_svg,
             "theme_toggle": THEME_TOGGLE,
             "og_tags": og_tags_for("../"),
+            "canonical": (f'<link rel="canonical" href="{esc(site_url)}/contact/">' if site_url else ""),
             "reply_time": esc(form_cfg.get("reply_time") or "soon"),
             "booking_note_html": note_html,
             "web3forms_key": esc(web3forms_key),
@@ -742,6 +797,85 @@ def build():
         })
         (DIST / "contact").mkdir(exist_ok=True)
         (DIST / "contact" / "index.html").write_text(contact_page, encoding="utf-8")
+
+    # Service pages: one crawlable page per service, e.g. /food-photography/.
+    area_line = ("Based in " + city + ", " + region + ". Shooting across " + ", ".join(areas[1:4])
+                 + " and the rest of the Lower Mainland.") if city and len(areas) > 3 else "Shooting across the Lower Mainland."
+    for pg in pages:
+        figs = []
+        for ref in pg.get("photos", []):
+            photo = by_path.get(ref.lower())
+            if photo is None:
+                warn(f"page {pg['slug']}: '{ref}' wasn't found under photos/")
+                continue
+            figs.append(f'<figure><a href="../{esc(photo["f"])}"><img src="../{esc(photo["g"])}" '
+                        f'width="{photo["w"]}" height="{photo["h"]}" loading="lazy" decoding="async" '
+                        f'alt="{esc(photo["alt"])}"></a></figure>')
+        photos_html = (f'<div class="sv-photos{" one" if len(figs) == 1 else ""}">{"".join(figs)}</div>'
+                       if figs else "")
+        story = next((r for r in data_rolls if r["id"] == pg.get("story")), None)
+        story_btn = (f'<a class="p-btn ghost" href="../#/{esc(story["id"])}">See the {esc(story["client"] or story["title"])} shoot</a>'
+                      if story else "")
+        faq = [f for f in pg.get("faq", []) if f.get("q") and f.get("a")]
+        faq_html = "".join(
+            f'<details class="cp-q"><summary><span>{esc(f["q"])}</span>'
+            f'<span class="cp-plus" aria-hidden="true"></span></summary>'
+            f'<div class="cp-a"><p>{esc(f["a"])}</p></div></details>' for f in faq)
+        url = f"{site_url}/{pg['slug']}/"
+        service_ld = {
+            "@context": "https://schema.org", "@type": "Service",
+            "name": pg.get("nav") or pg["h1"], "serviceType": pg.get("nav") or pg["h1"],
+            "description": pg.get("description", ""), "url": url,
+            "provider": {"@id": (site_url or "") + "/#business", "@type": "ProfessionalService", "name": name},
+        }
+        if areas:
+            service_ld["areaServed"] = [{"@type": "City", "name": a} for a in areas]
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{site_url}/"},
+            {"@type": "ListItem", "position": 2, "name": pg.get("nav") or pg["h1"], "item": url}]}
+        others = "".join(f'<li><a href="../{esc(o["slug"])}/">{esc(o.get("nav") or o["h1"])}</a></li>'
+                         for o in pages if o is not pg)
+        html_out = render((SRC / "service.html").read_text(encoding="utf-8"), {
+            "page_title": esc(pg.get("title") or pg["h1"]),
+            "page_description": esc(pg.get("description", "")),
+            "name": esc(name),
+            "nav_label": esc(pg.get("nav") or pg["h1"]),
+            "h1": esc(pg["h1"]),
+            "intro_html": "\n".join(f"<p>{esc(p)}</p>" for p in pg.get("intro", [])),
+            "area_line": esc(area_line),
+            "photos_html": photos_html,
+            "bullets_html": "".join(f"<li>{esc(b)}</li>" for b in pg.get("bullets", [])),
+            "story_link": story_btn,
+            "faq_html": faq_html,
+            "faq_hidden": "" if faq else " hidden",
+            "other_links": others,
+            "mark_svg": mark_svg,
+            "theme_toggle": THEME_TOGGLE,
+            "og_tags": og_tags_for("../"),
+            "canonical": (f'<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">'
+                          if site_url else ""),
+            "jsonld": jsonld(service_ld) + "\n" + jsonld(crumbs),
+            "year": str(date.today().year),
+            "version": version.hexdigest()[:8],
+        })
+        (DIST / pg["slug"]).mkdir(exist_ok=True)
+        (DIST / pg["slug"] / "index.html").write_text(html_out, encoding="utf-8")
+
+    # Sitemap and robots.txt so Google finds every page.
+    if site_url:
+        today = date.today().isoformat()
+        urls = [f"{site_url}/"] + [f"{site_url}/{pg['slug']}/" for pg in pages]
+        if has_contact_page:
+            urls.append(f"{site_url}/contact/")
+        (DIST / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+            + "</urlset>\n", encoding="utf-8")
+        (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n",
+                                         encoding="utf-8")
+    else:
+        warn("site_url is empty in site.json, so no sitemap.xml or robots.txt was made")
 
     counts = ", ".join(f"{c['label']} {len(c['photos'])}" for c in data_categories)
     print(f"Built dist/ with {sum(len(c['photos']) for c in data_categories)} photo(s): {counts}"

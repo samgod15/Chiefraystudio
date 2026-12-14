@@ -83,7 +83,7 @@
   if (clips.length) {
     views.push({
       id: 'video', label: 'Video', videos: clips,
-      cover: clips[0].id ? 'https://i.ytimg.com/vi/' + clips[0].id + '/hqdefault.jpg' : '', coverColor: '#1b1b1a',
+      cover: clips[0].id ? 'https://i.ytimg.com/vi/' + clips[0].id + '/hqdefault.jpg' : (clips.find((c) => c.poster) || {}).poster || '', coverColor: '#1b1b1a',
     });
   }
 
@@ -664,6 +664,7 @@
         });
       }
       player.pause();
+      if (v.poster) player.poster = v.poster; else player.removeAttribute('poster');
       player.src = v.file;
       player.load();
       if (!first && !reduce) {
@@ -728,6 +729,7 @@
         player.controls = true;
         player.playsInline = true;
         player.preload = 'metadata';
+        if (video.poster) player.poster = video.poster;
         player.className = 'video-file';
         player.controlsList = 'nodownload noremoteplayback';
         player.disablePictureInPicture = true;
