@@ -1,6 +1,6 @@
 title: My first shoot with Ali
 client: Alibaba Fade & Trends Co.
-link: @ali6a6afade
+link: @alibabafade
 place: Coquitlam, BC
 date: November 2026
 category: business
