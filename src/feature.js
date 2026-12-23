@@ -1,4 +1,4 @@
-/* Cinematic story pages: cover intro, sideways strip, flipbook, parallax breaks, viewer.
+/* Cinematic story pages: cover intro, flipbook, parallax breaks, viewer.
    Scroll never gets hijacked: each pinned section is just taller than the screen, and
    how far you are through it sets the picture. Off for visitors who reduce motion. */
 (() => {
@@ -106,18 +106,13 @@
   const grids = $$('.ft-grid');
 
   /* ------------------------------------------------ scroll */
-  const strips = [], flips = [], breaks = [];
+  const flips = [], breaks = [];
   function setup() {
     grids.forEach(lay);
     if (!motion) return;
-    for (const s of strips) {
-      s.run = Math.max(0, s.track.scrollWidth - innerWidth);
-      s.el.style.height = 'calc(100svh + ' + Math.round(s.run) + 'px)';
-    }
     paint();
   }
   if (motion) {
-    for (const el of $$('.ft-strip')) { el.classList.add('is-pinned'); strips.push({ el, track: $('.ft-track', el), run: 0 }); }
     for (const el of $$('.ft-flip')) {
       el.classList.add('is-pinned');
       const box = $('.ft-frames', el), shut = document.createElement('div'), af = brackets();
@@ -129,11 +124,6 @@
   }
   function paint() {
     const vh = innerHeight;
-    for (const s of strips) {
-      const r = s.el.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) continue;
-      s.track.style.transform = 'translate3d(' + -clamp(-r.top, 0, s.run).toFixed(1) + 'px,0,0)';
-    }
     for (const f of flips) {
       const r = f.el.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) { if (f.at < 0) turn(f, 0); continue; }
@@ -164,14 +154,6 @@
   lastW = innerWidth;
   setup();
   addEventListener('load', setup);
-  // Focusing a photo in the pinned strip with the keyboard brings it on screen.
-  for (const s of strips) s.track.addEventListener('focusin', (e) => {
-    const a = e.target.closest('.ph');
-    if (!a || !a.matches(':focus-visible')) return;
-    $('.ft-pin', s.el).scrollLeft = 0;
-    const want = clamp(a.offsetLeft - innerWidth / 2 + a.offsetWidth / 2, 0, s.run);
-    scrollTo({ top: s.el.getBoundingClientRect().top + scrollY + want, behavior: 'instant' });
-  });
 
   /* ------------------------------------------------ viewer */
   const links = $$('a.ph');

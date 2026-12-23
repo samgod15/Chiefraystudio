@@ -135,8 +135,7 @@ those photos stay where they are and get a **behind the shot** link.
 
 Add `layout: cinematic` to a `story.txt` and a `chapters.json` beside it, and the story gets
 its own scrolling page at `/work/<folder-name>/` (cards link straight to it). See
-`photos/stories/03-sfuic-yalda-night/` for a working example. Chapter types: `strip` (photos
-travel sideways as you scroll), `flip` (one frame per step of the scroll, with the shutter
+`photos/stories/03-sfuic-yalda-night/` for a working example. Chapter types: `flip` (one frame per step of the scroll, with the shutter
 blinking between them), `full` (a full-width photo, with an optional `title`) and `grid`.
 `alt` describes each photo for Google and screen readers; `hero` picks the cover for wide
 and tall screens. The design is in `src/feature.html`, `feature.css` and `feature.js`.

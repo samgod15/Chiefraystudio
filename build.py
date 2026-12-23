@@ -335,7 +335,7 @@ def read_story(folder):
 
 def read_chapters(folder):
     """chapters.json beside a story.txt: alt text for its photos, and how a
-    "layout: cinematic" story is laid out (strip, flip, grid and full chapters)."""
+    "layout: cinematic" story is laid out (flip, grid and full chapters)."""
     path = folder / "chapters.json"
     if not path.exists():
         return {}
@@ -458,14 +458,13 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
                 blocks.append(f'<section class="ft-full{" has-title" if ch.get("title") else ""}">{tile(photo, size="f")}{head(ch)}</section>')
             continue
         tiles = "".join(tile(p) for p in map(find, ch.get("photos", [])) if p)
-        if kind == "strip":
-            blocks.append(f'<section class="ft-strip"><div class="ft-pin">{head(ch)}<div class="ft-track">{tiles}</div></div></section>')
-        elif kind == "flip":
+        if kind == "flip":
             times = ch.get("times", [])
             blocks.append(f'<section class="ft-flip" data-times="{esc(json.dumps(times))}"><div class="ft-pin">{head(ch)}'
                           f'<div class="ft-frames">{tiles}</div><p class="ft-count" aria-hidden="true">{esc(times[0]) if times else ""}</p></div></section>')
         else:
-            blocks.append(f'{head(ch)}<div class="ft-grid">{tiles}</div>')
+            intro = f'<div class="ft-lead">{head(ch)}</div>' if ch.get("title") else ""
+            blocks.append(f'{intro}<div class="ft-grid">{tiles}</div>')
 
     hero = chapters.get("hero", {})
     wide = by_name.get(hero.get("wide")) or r["photos"][0]

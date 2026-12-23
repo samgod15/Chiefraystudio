@@ -1,6 +1,6 @@
 /* Cinematic story pages (story.txt: "layout: cinematic" + chapters.json).
-   Full-bleed cover with the viewfinder intro, a strip that travels sideways as you
-   scroll, a flipbook that fires the shutter between frames, and full-width breaks.
+   Full-bleed cover with the viewfinder intro, a flipbook that fires the shutter
+   between frames, photo grids and full-width breaks.
    Without scripts or with reduced motion everything is a plain, readable page. */
 .ft { overflow-x: clip; }
 .ft .page { overflow-x: clip; }
@@ -59,15 +59,10 @@
 .ft a.ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ft a.ph:focus-visible { outline: 2px solid var(--ray); outline-offset: 3px; }
 
-/* ---- strip: food on the bar, walked past sideways ---- */
-.ft-strip { padding: clamp(24px, 6vh, 72px) 0; }
-.ft-strip .ft-head { padding: 0 var(--gutter); text-align: center; display: grid; justify-items: center; }
-.ft-track { display: flex; gap: clamp(8px, 1vw, 16px); padding: clamp(20px, 4vh, 40px) var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; }
-.ft-track .ph { flex: none; height: clamp(300px, 60vh, 640px); aspect-ratio: var(--r); scroll-snap-align: center; }
-:root.ft-motion .ft-strip.is-pinned { padding: 0; }
-:root.ft-motion .is-pinned .ft-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
-:root.ft-motion .is-pinned .ft-track { overflow: visible; width: max-content; will-change: transform; padding-bottom: 0; }
-:root.ft-motion .is-pinned .ft-track .ph { height: min(62vh, 62svh); }
+/* ---- a title above a grid ---- */
+.ft-lead { padding: 0 var(--gutter); margin-top: clamp(56px, 11vh, 130px); text-align: center; }
+.ft-lead .ft-head { display: grid; justify-items: center; }
+.ft-lead + .ft-grid { margin-top: clamp(24px, 4.5vh, 48px); }
 
 /* ---- full-width breaks ---- */
 .ft-full { position: relative; height: 100vh; height: 100svh; margin: clamp(40px, 9vh, 110px) 0; overflow: hidden; background: #0d0d0c; }
