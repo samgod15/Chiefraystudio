@@ -9,6 +9,7 @@ photos/street/        your street photos
 photos/people/        portraits
 photos/landscapes/    landscapes
 photos/business/      menus, listings, client work
+photos/events/        parties, club nights, community events
 photos/bw/            black and white photos (any subject)
 photos/film/          film-look photos (any subject)
 site.json             your name, about text, email, Instagram, videos
@@ -129,6 +130,16 @@ The newest story (highest number) shows first. A story can also use photos that 
 already in your category folders instead of new uploads: add a line such as
 `photos: street/01-DSC00496.jpg, landscapes/01-DSC00707.jpg` and leave `category` out;
 those photos stay where they are and get a **behind the shot** link.
+
+### Cinematic stories
+
+Add `layout: cinematic` to a `story.txt` and a `chapters.json` beside it, and the story gets
+its own scrolling page at `/work/<folder-name>/` (cards link straight to it). See
+`photos/stories/03-sfuic-yalda-night/` for a working example. Chapter types: `strip` (photos
+travel sideways as you scroll), `flip` (one frame per step of the scroll, with the shutter
+blinking between them), `full` (a full-width photo, with an optional `title`) and `grid`.
+`alt` describes each photo for Google and screen readers; `hero` picks the cover for wide
+and tall screens. The design is in `src/feature.html`, `feature.css` and `feature.js`.
 
 ## Adding photos
 

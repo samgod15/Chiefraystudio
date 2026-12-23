@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-motion="{{motion}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{page_title}}</title>
+<meta name="description" content="{{page_description}}">
+<meta name="theme-color" content="#292a29">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('chiefray-theme')}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;r.dataset.mode=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(r.dataset.motion!=='off'&&window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Element.prototype.animate)r.classList.add('ft-motion','intro-wait');})();</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{page_description}}">
+{{og_tags}}
+{{canonical}}
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/texgyreadventor-bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="../../styles.css?v={{version}}">
+<link rel="stylesheet" href="../../feature.css?v={{version}}">
+{{jsonld}}
+</head>
+<body class="ft">
+<a class="skip-link" href="#story">Skip to the story</a>
+<div class="page" id="page">
+  <header class="ft-hero" id="top">
+    <div class="site-header">
+      <a class="mark" href="../../" aria-label="{{name}}, home">{{mark_svg}}</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="cat" href="../../#work"><span class="sl" aria-hidden="true">/</span>work</a>
+        <a class="cat" href="../../#about"><span class="sl" aria-hidden="true">/</span>about</a>
+        {{theme_toggle}}
+        <a class="nav-cta" href="../../contact/">Contact</a>
+      </nav>
+    </div>
+    {{hero_html}}
+    <div class="ft-title">
+      <h1>{{title_words}}</h1>
+      <p>{{kicker}}</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ft-story" id="story" aria-label="The story">
+      {{story_html}}
+    </section>
+    {{chapters_html}}
+    <section class="ft-end" aria-label="About this shoot">
+      <dl class="story-meta">{{meta_html}}</dl>
+      <div class="story-foot">
+        <div class="story-cta">
+          <p class="story-cta-title">{{cta}}</p>
+          <a class="nav-cta" href="../../contact/?about={{about}}">Book a shoot</a>
+        </div>
+        {{next_html}}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© {{year}} {{name}}. Photography and video in Port Coquitlam, BC. All photos by Sam.</p>
+  </footer>
+</div>
+
+<dialog class="ft-viewer" id="viewer" aria-label="Photo viewer">
+  <div class="ftv">
+    <div class="ftv-bar"><p class="lb-count" id="ftv-count" aria-live="polite"></p><button type="button" id="ftv-close" aria-label="Close viewer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div class="ftv-stage" id="ftv-stage"><img id="ftv-img" alt="">
+      <button type="button" class="ftv-nav prev" id="ftv-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button type="button" class="ftv-nav next" id="ftv-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+    <dl class="lb-settings" id="ftv-set" aria-label="Camera settings"></dl>
+  </div>
+</dialog>
+<script src="../../theme.js?v={{version}}" defer></script>
+<script src="../../feature.js?v={{version}}" defer></script>
+</body>
+</html>

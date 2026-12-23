@@ -99,6 +99,10 @@
       "label": "Business"
     },
     {
+      "folder": "events",
+      "label": "Events"
+    },
+    {
       "folder": "bw",
       "label": "B&W"
     },

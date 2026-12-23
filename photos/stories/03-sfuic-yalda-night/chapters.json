@@ -1,0 +1,157 @@
+{
+ "kicker": "Yalda Night with the SFU Iranian Club",
+ "hero": {
+  "wide": "yalda-3861.jpg",
+  "tall": "yalda-3808.jpg",
+  "focus": {
+   "wide": [
+    0.63,
+    0.5,
+    0.3
+   ],
+   "tall": [
+    0.27,
+    0.42,
+    0.16
+   ]
+  }
+ },
+ "chapters": [
+  {
+   "type": "strip",
+   "title": "the spread",
+   "note": "Croissants with pomegranate, finger sandwiches and two charcuterie boards. Food by Rivara Host and Events.",
+   "photos": [
+    "yalda-3596.jpg",
+    "yalda-3563.jpg",
+    "yalda-3580.jpg",
+    "yalda-3640.jpg",
+    "yalda-3585.jpg",
+    "yalda-3574.jpg",
+    "yalda-3578.jpg",
+    "yalda-3600.jpg"
+   ]
+  },
+  {
+   "type": "full",
+   "photo": "yalda-3709.jpg"
+  },
+  {
+   "type": "flip",
+   "title": "the booth",
+   "note": "Four frames, nineteen seconds, just after ten.",
+   "photos": [
+    "yalda-3931.jpg",
+    "yalda-3933.jpg",
+    "yalda-3937.jpg",
+    "yalda-3942.jpg"
+   ],
+   "times": [
+    "10:07:35 pm",
+    "10:07:39 pm",
+    "10:07:51 pm",
+    "10:07:54 pm"
+   ]
+  },
+  {
+   "type": "grid",
+   "photos": [
+    "yalda-3607.jpg",
+    "yalda-3651.jpg",
+    "yalda-3657.jpg",
+    "yalda-3612.jpg",
+    "yalda-3652.jpg",
+    "yalda-3906.jpg"
+   ]
+  },
+  {
+   "type": "full",
+   "photo": "yalda-3671.jpg",
+   "title": "the floor",
+   "note": "Doors at eight. Full by nine."
+  },
+  {
+   "type": "grid",
+   "photos": [
+    "yalda-3818.jpg",
+    "yalda-3805.jpg",
+    "yalda-3808.jpg",
+    "yalda-3791.jpg",
+    "yalda-3717.jpg",
+    "yalda-3757.jpg",
+    "yalda-3862.jpg",
+    "yalda-3687.jpg",
+    "yalda-3660.jpg",
+    "yalda-3800.jpg",
+    "yalda-3751.jpg",
+    "yalda-3883.jpg",
+    "yalda-3819.jpg"
+   ]
+  },
+  {
+   "type": "full",
+   "photo": "yalda-3685.jpg"
+  },
+  {
+   "type": "grid",
+   "photos": [
+    "yalda-3893.jpg",
+    "yalda-3786.jpg",
+    "yalda-3950.jpg",
+    "yalda-3726.jpg",
+    "yalda-3968.jpg",
+    "yalda-3728.jpg",
+    "yalda-3720.jpg",
+    "yalda-3684.jpg",
+    "yalda-3975.jpg"
+   ]
+  }
+ ],
+ "cta": "Want your night on here next?",
+ "alt": {
+  "yalda-3563.jpg": "Charcuterie board with grapes, cheese and cured meat",
+  "yalda-3574.jpg": "Croissants with pomegranate seeds and a Rivara Host and Events card",
+  "yalda-3578.jpg": "Rows of finger sandwiches with cherry tomatoes and olives",
+  "yalda-3580.jpg": "Finger sandwiches with cherry tomatoes on a black table",
+  "yalda-3585.jpg": "Charcuterie board beside a tray of croissants",
+  "yalda-3596.jpg": "Croissants topped with herbs and pomegranate seeds",
+  "yalda-3600.jpg": "Trays of food laid out around a bamboo pillar",
+  "yalda-3607.jpg": "DJ controller lit by its own blue lights",
+  "yalda-3612.jpg": "DJ controller from above with glowing pads",
+  "yalda-3640.jpg": "Tray of herb-topped canapes on the bamboo bar",
+  "yalda-3651.jpg": "DJ in a plaid jacket mixing in front of a stone wall",
+  "yalda-3652.jpg": "DJ in a plaid jacket at the controller",
+  "yalda-3657.jpg": "DJ at the booth behind a laptop",
+  "yalda-3660.jpg": "Guests watching the floor in blue light",
+  "yalda-3671.jpg": "Friends talking under red and violet light in front of a neon mural",
+  "yalda-3684.jpg": "A wide view of the dance floor in blue light",
+  "yalda-3685.jpg": "A couple dancing in green light with the neon mural blurring behind them",
+  "yalda-3687.jpg": "Two friends holding hands and dancing under a red light",
+  "yalda-3709.jpg": "The Waldorf's tiki room in red and violet light as the dance floor fills up",
+  "yalda-3717.jpg": "Five guests posing with peace signs",
+  "yalda-3720.jpg": "Six friends with their arms around each other",
+  "yalda-3726.jpg": "A guest smiling with her eyes down",
+  "yalda-3728.jpg": "Two guests in profile in pink light",
+  "yalda-3751.jpg": "The dance floor in full swing",
+  "yalda-3757.jpg": "A guest in red singing along",
+  "yalda-3786.jpg": "A circle of friends clapping and laughing",
+  "yalda-3791.jpg": "A couple in matching grey hoodies with green light streaking behind them",
+  "yalda-3800.jpg": "Two guests dancing mid-conversation",
+  "yalda-3805.jpg": "A guest in red laughing as a friend claps along",
+  "yalda-3808.jpg": "A guest in red with both arms in the air",
+  "yalda-3818.jpg": "Three friends dancing together on the Yalda dance floor",
+  "yalda-3819.jpg": "Friends hugging on the dance floor",
+  "yalda-3861.jpg": "Three women dancing with their hands up against a streak of neon",
+  "yalda-3862.jpg": "Two guests dancing hand in hand",
+  "yalda-3883.jpg": "A guest in red seen from behind under a green spotlight",
+  "yalda-3893.jpg": "A guest dancing with her arms raised in front of the neon mural",
+  "yalda-3906.jpg": "Hands blurred in motion over the decks",
+  "yalda-3931.jpg": "DJ in a black shirt working the decks in low light",
+  "yalda-3933.jpg": "DJ reaching across the mixer",
+  "yalda-3937.jpg": "DJ cueing a track with a hand to his ear",
+  "yalda-3942.jpg": "DJ looking down at the glowing decks",
+  "yalda-3950.jpg": "The dance floor glowing green",
+  "yalda-3968.jpg": "Raised hands in deep red light",
+  "yalda-3975.jpg": "Neon skeleton mural on the Waldorf's wall"
+ }
+}

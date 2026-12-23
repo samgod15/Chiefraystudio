@@ -553,8 +553,8 @@
     const footParts = [cta];
     if (next) {
       const link = el('a', 'story-next');
-      link.href = '#/' + next.id;
-      link.dataset.view = next.id;
+      link.href = next.page || '#/' + next.id;
+      if (!next.page) link.dataset.view = next.id;
       link.append(slashed('story-kicker', 'next story'), el('span', 'story-name', next.title));
       footParts.push(link);
     }
@@ -570,8 +570,8 @@
     const grid = el('div', 'story-grid');
     grid.append(...list.map((st, index) => {
       const card = el('a', 'story-card');
-      card.href = '#/' + st.id;
-      card.dataset.view = st.id;
+      card.href = st.page || '#/' + st.id;   // a cinematic story has its own page
+      if (!st.page) card.dataset.view = st.id;
       if (animate) enter(card, index, direction);
       const frame = el('span', 'story-cover');
       frame.style.backgroundColor = st.coverColor || '';
@@ -799,6 +799,7 @@
     event.preventDefault();
     const roll = findView(vRoll.dataset.roll);
     if (!roll) return;
+    if (roll.page) { location.href = roll.page; return; }
     closeViewer();
     setHistory('pushState', hashFor(roll));
     show(roll, { animate: true });
@@ -859,7 +860,7 @@
     const roll = photo.r && photo.r !== viewer.view.id ? findView(photo.r) : null;   // its story
     vRoll.hidden = !roll;
     if (roll) {
-      vRoll.href = '#/' + roll.id;
+      vRoll.href = roll.page || '#/' + roll.id;
       vRoll.dataset.roll = roll.id;
       vRoll.lastChild.textContent = roll.title;
     }

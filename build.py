@@ -20,6 +20,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 from PIL import ImageDraw, ExifTags, Image, ImageCms, ImageFilter, ImageOps
 
@@ -280,7 +281,8 @@ STORY_KEYS = {"title": "title", "place": "place", "where": "place", "location": 
               "category": "category", "cover": "cover", "photos": "photos",
               "quote": "quote", "said": "quote", "by": "quote_by",
               "link": "link", "website": "link", "instagram": "link",
-              "delivered": "delivered", "deliverables": "delivered"}
+              "delivered": "delivered", "deliverables": "delivered",
+              "layout": "layout"}
 
 
 def story_link(value):
@@ -331,6 +333,19 @@ def read_story(folder):
     return story
 
 
+def read_chapters(folder):
+    """chapters.json beside a story.txt: alt text for its photos, and how a
+    "layout: cinematic" story is laid out (strip, flip, grid and full chapters)."""
+    path = folder / "chapters.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        warn(f"chapters.json couldn't be read ({exc}), so it's ignored", path)
+        return {}
+
+
 def collect(config):
     categories, jobs = [], []
     for cat in config["categories"]:
@@ -352,6 +367,7 @@ def collect(config):
     if folders:
         for folder in folders:
             story = read_story(folder)
+            story["chapters"] = read_chapters(folder)
             slug = slugify(strip_order_prefix(folder.name)) or "roll"
             name = re.sub(r"[_-]+", " ", strip_order_prefix(folder.name)).strip()
             story.setdefault("title", name[:1].upper() + name[1:])
@@ -412,6 +428,94 @@ def share_card(mode, photo_path):
     return card
 
 
+def feature_page(r, chapters, where, file_of, values, site_url, following):
+    """A cinematic story page: chapters.json laid out with src/feature.html."""
+    by_name = {file_of[p["id"]]: p for p in r["photos"]}
+
+    def find(name):
+        photo = by_name.get(name)
+        if photo is None:
+            warn(f"chapters.json: '{name}' isn't in this story's folder", where)
+        return photo
+
+    def tile(p, lazy=True, size="g"):
+        shot = esc(json.dumps(p.get("x", []), ensure_ascii=False))
+        return (f'<a class="ph" href="../../{esc(p["f"])}" style="--r:{p["w"] / p["h"]:.4f};background-color:{p["c"]}" data-x="{shot}">'
+                f'<img src="../../{esc(p[size])}" width="{p["w"]}" height="{p["h"]}" {"loading=lazy " if lazy else ""}decoding="async" alt="{esc(p["alt"])}"></a>')
+
+    def head(ch):
+        if not ch.get("title"):
+            return ""
+        note = f'<p class="ft-note">{esc(ch["note"])}</p>' if ch.get("note") else ""
+        return f'<div class="ft-head"><h2 class="ft-h"><span class="sl" aria-hidden="true">/</span>{esc(ch["title"])}</h2>{note}</div>'
+
+    blocks = []
+    for ch in chapters["chapters"]:
+        kind = ch.get("type", "grid")
+        if kind == "full":
+            photo = find(ch.get("photo", ""))
+            if photo:
+                blocks.append(f'<section class="ft-full{" has-title" if ch.get("title") else ""}">{tile(photo, size="f")}{head(ch)}</section>')
+            continue
+        tiles = "".join(tile(p) for p in map(find, ch.get("photos", [])) if p)
+        if kind == "strip":
+            blocks.append(f'<section class="ft-strip"><div class="ft-pin">{head(ch)}<div class="ft-track">{tiles}</div></div></section>')
+        elif kind == "flip":
+            times = ch.get("times", [])
+            blocks.append(f'<section class="ft-flip" data-times="{esc(json.dumps(times))}"><div class="ft-pin">{head(ch)}'
+                          f'<div class="ft-frames">{tiles}</div><p class="ft-count" aria-hidden="true">{esc(times[0]) if times else ""}</p></div></section>')
+        else:
+            blocks.append(f'{head(ch)}<div class="ft-grid">{tiles}</div>')
+
+    hero = chapters.get("hero", {})
+    wide = by_name.get(hero.get("wide")) or r["photos"][0]
+    tall = by_name.get(hero.get("tall")) or wide
+    hero_html = (f'<picture><source media="(max-aspect-ratio: 5/6)" srcset="../../{esc(tall["f"])}">'
+                 f'<img src="../../{esc(wide["f"])}" alt="{esc(wide["alt"])}" fetchpriority="high"></picture>')
+
+    meta = []
+    for label, value in (("client", r["client"]), ("place", r["place"]), ("date", r["date"]),
+                         ("delivered", r["delivered"]), ("shot on", ", ".join(r["shot"]))):
+        if not value:
+            continue
+        text = (f'<a class="story-link" href="{esc(r["link"])}" target="_blank" rel="noopener">{esc(value)}</a>'
+                if label == "client" and r["link"] else esc(value))
+        meta.append(f'<div class="lb-set"><dt>{label}</dt><dd>{text}</dd></div>')
+
+    # Its own link preview: the cover photo with the logo over it.
+    og = ""
+    source = next((p for p in where.iterdir() if p.name == hero.get("wide")), None)
+    if source and site_url:
+        slug = work_slug(r)
+        (DIST / "work" / slug).mkdir(parents=True, exist_ok=True)
+        card = DIST / "work" / slug / "og.jpg"
+        share_card("photo+logo", source).save(card, "JPEG", quality=86, optimize=True, progressive=True)
+        mark = hashlib.sha1(card.read_bytes()).hexdigest()[:8]
+        og = (f'<meta property="og:image" content="{esc(site_url)}/work/{slug}/og.jpg?v={mark}">\n'
+              '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+              '<meta name="twitter:card" content="summary_large_image">')
+
+    next_html = ""
+    if following:
+        next_html = (f'<a class="story-next" href="../../work/{esc(work_slug(following))}/"><span class="story-kicker">'
+                     f'<span class="sl" aria-hidden="true">/</span>next story</span><span class="story-name">{esc(following["title"])}</span></a>')
+    page = render((SRC / "feature.html").read_text(encoding="utf-8"), {
+        **values,
+        "og_tags": og,
+        "hero_html": hero_html,
+        "title_words": " ".join(f'<span class="w">{esc(w)}</span>' for w in r["title"].split()),
+        "kicker": esc(chapters.get("kicker") or r["client"]),
+        "story_html": "".join(f"<p>{esc(p)}</p>" for p in r["story"]),
+        "chapters_html": "\n".join(blocks),
+        "meta_html": "".join(meta),
+        "cta": esc(chapters.get("cta") or "Want your business on here next?"),
+        "about": quote(r["title"]),
+        "next_html": next_html,
+    })
+    return page.replace('<header class="ft-hero" id="top">',
+                        f'<header class="ft-hero" id="top" data-focus="{esc(json.dumps(hero.get("focus", {})))}">')
+
+
 def build():
     config = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     CACHE.mkdir(exist_ok=True)
@@ -430,7 +534,7 @@ def build():
 
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(SRC, DIST, ignore=shutil.ignore_patterns("index.html", "contact.html", "service.html", "work.html", "share-logo.png", ".*"))
+    shutil.copytree(SRC, DIST, ignore=shutil.ignore_patterns("index.html", "contact.html", "service.html", "work.html", "feature.html", "share-logo.png", ".*"))
 
     data_categories, all_photos, used = [], [], set()
     gps_files = []
@@ -468,7 +572,7 @@ def build():
                 "f": f"img/{cat['id']}/{name}-f.webp",
                 "w": meta["w"], "h": meta["h"],
                 "c": meta["c"],
-                "alt": title or default_alt,
+                "alt": (story_meta.get("chapters") or {}).get("alt", {}).get(path.name) or title or default_alt,
             }
             if title:
                 photo["t"] = title
@@ -494,7 +598,7 @@ def build():
     data_categories = [c for c in data_categories if "roll" not in c]
     by_path = {path.relative_to(PHOTOS).as_posix().lower(): photo for path, photo in all_photos}
     file_of = {photo["id"]: path.name for path, photo in all_photos}
-    data_rolls = []
+    data_rolls, layouts = [], {}
     for number, roll in enumerate(rolls, start=1):
         story, where = roll["roll"], roll["folder"]
         # A roll can also borrow photos that live in the category folders.
@@ -546,7 +650,10 @@ def build():
             "quoteBy": story.get("quote_by", "") or story.get("client", ""),
             "link": story_link(story.get("link", "")),
             "delivered": story.get("delivered", ""),
+            # A cinematic story has its own scrolling page; cards link straight to it.
+            "page": f"work/{work_slug(roll)}/" if story.get("layout") == "cinematic" and story["chapters"].get("chapters") else "",
         })
+        layouts[roll["id"]] = (story["chapters"], where)
     data_rolls.reverse()   # newest roll (highest number) first
 
     # Remove cache entries for photos that no longer exist.
@@ -690,7 +797,7 @@ def build():
     data_json = data_json.replace("</", "<\\/")
 
     version = hashlib.sha1()
-    for f in ("styles.css", "app.js", "contact.js", "theme.js", "motion.js", "logo.svg"):
+    for f in ("styles.css", "app.js", "contact.js", "theme.js", "motion.js", "feature.css", "feature.js", "logo.svg"):
         version.update((SRC / f).read_bytes())
 
     seo_title = str(config.get("seo_title") or name)
@@ -925,6 +1032,16 @@ def build():
             "year": str(date.today().year), "version": version.hexdigest()[:8],
         })
         (DIST / "work" / slug).mkdir(parents=True, exist_ok=True)
+        if r["page"]:
+            chapters, where = layouts[r["id"]]
+            html_out = feature_page(r, chapters, where, file_of, {
+                "page_title": esc(page_title), "page_description": esc(desc), "name": esc(name),
+                "motion": "on" if config.get("motion", True) else "off",
+                "mark_svg": mark_svg, "theme_toggle": THEME_TOGGLE,
+                "canonical": (f'<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">' if site_url else ""),
+                "jsonld": jsonld(work_ld) + "\n" + jsonld(crumbs),
+                "year": str(date.today().year), "version": version.hexdigest()[:8],
+            }, site_url, next((o for o in data_rolls if o is not r), None))
         (DIST / "work" / slug / "index.html").write_text(html_out, encoding="utf-8")
 
     # Sitemap and robots.txt so Google finds every page.
