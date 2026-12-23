@@ -37,7 +37,7 @@
    "photo": "yalda-3709.jpg"
   },
   {
-   "type": "flip",
+   "type": "stack",
    "title": "the booth",
    "note": "Four frames, nineteen seconds, just after ten.",
    "photos": [
@@ -45,12 +45,6 @@
     "yalda-3933.jpg",
     "yalda-3937.jpg",
     "yalda-3942.jpg"
-   ],
-   "times": [
-    "10:07:35 pm",
-    "10:07:39 pm",
-    "10:07:51 pm",
-    "10:07:54 pm"
    ]
   },
   {

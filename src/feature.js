@@ -1,6 +1,6 @@
-/* Cinematic story pages: cover intro, flipbook, parallax breaks, viewer.
-   Scroll never gets hijacked: each pinned section is just taller than the screen, and
-   how far you are through it sets the picture. Off for visitors who reduce motion. */
+/* Cinematic story pages: cover intro, photo rows, fade on scroll, viewer.
+   The page always scrolls normally; nothing is pinned. Motion is off for visitors who
+   reduce it. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -8,7 +8,6 @@
   const $ = (s, p = document) => p.querySelector(s);
   const $$ = (s, p = document) => [...p.querySelectorAll(s)];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const SAFE = '#ee6a43';
 
   /* ------------------------------------------------ cover */
@@ -105,55 +104,30 @@
   }
   const grids = $$('.ft-grid');
 
-  /* ------------------------------------------------ scroll */
-  const flips = [], breaks = [];
-  function setup() {
-    grids.forEach(lay);
-    if (!motion) return;
-    paint();
-  }
+  let lastW = innerWidth;
+  const layAll = () => grids.forEach(lay);
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; layAll(); } });
+  addEventListener('load', layAll);
+  layAll();
+
+  /* ------------------------------------------------ fade on scroll */
+  // feature.css ties the fades to the scroll where the browser can (Safari 26+, Chrome).
+  // Elsewhere: a short fade when something crosses the top or bottom of the screen.
   if (motion) {
-    for (const el of $$('.ft-flip')) {
-      el.classList.add('is-pinned');
-      const box = $('.ft-frames', el), shut = document.createElement('div'), af = brackets();
-      shut.className = 'ft-shut';
-      box.append(af, shut);
-      flips.push({ el, frames: $$('.ph', el), shut, af, count: $('.ft-count', el), times: JSON.parse(el.dataset.times || '[]'), at: -1 });
-    }
-    for (const el of $$('.ft-full')) breaks.push({ el, img: $('img', el) });
-  }
-  function paint() {
-    const vh = innerHeight;
-    for (const f of flips) {
-      const r = f.el.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) { if (f.at < 0) turn(f, 0); continue; }
-      const p = clamp(-r.top / (r.height - vh), 0, 0.9999);
-      turn(f, Math.floor(p * f.frames.length));
-    }
-    for (const b of breaks) {
-      const r = b.el.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) continue;
-      const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-      b.img.style.transform = 'translate3d(0,' + ((p - 0.5) * 9).toFixed(2) + '%,0) scale(1.1)';
+    const tied = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+    if (tied) root.classList.add('fx-scroll');
+    else if ('IntersectionObserver' in window) {
+      root.classList.add('fx-io');
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          const above = !e.isIntersecting && e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.top : 0);
+          e.target.classList.toggle('fx-above', above);
+          e.target.classList.toggle('fx-below', !e.isIntersecting && !above);
+        }
+      }, { rootMargin: '-24px 0px -4% 0px' });
+      $$('.ft-story p, .ft-lead .ft-head > *, .ft-grid .ph, .ft-stack .ph, .ft-full, .ft-end .story-meta, .story-foot > *').forEach((el) => { el.classList.add('fx-t'); io.observe(el); });
     }
   }
-  function turn(f, i) {
-    if (i === f.at) return;
-    const first = f.at < 0;
-    f.at = i;
-    f.frames.forEach((el, n) => { el.classList.toggle('on', n === i); el.tabIndex = n === i ? 0 : -1; });
-    if (f.count) f.count.textContent = f.times[i] || '';
-    if (first) return;
-    f.shut.animate([{ opacity: 0.95 }, { opacity: 0.95, offset: 0.25 }, { opacity: 0 }], { duration: 240, easing: 'ease-out' });
-    f.af.animate([{ opacity: 0, transform: 'scale(1.1)' }, { opacity: 0.9, transform: 'scale(1.03)', offset: 0.35 }, { opacity: 1, transform: 'none', color: SAFE, offset: 0.6 }, { opacity: 0, color: SAFE }], { duration: 900, easing: 'ease-out' });
-  }
-  let frame = 0;
-  addEventListener('scroll', () => { if (motion && !frame) frame = requestAnimationFrame(() => { frame = 0; paint(); }); }, { passive: true });
-  let lastW = 0;
-  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; setup(); } });
-  lastW = innerWidth;
-  setup();
-  addEventListener('load', setup);
 
   /* ------------------------------------------------ viewer */
   const links = $$('a.ph');

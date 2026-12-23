@@ -1,6 +1,6 @@
 /* Cinematic story pages (story.txt: "layout: cinematic" + chapters.json).
-   Full-bleed cover with the viewfinder intro, a flipbook that fires the shutter
-   between frames, photo grids and full-width breaks.
+   Full-bleed cover with the viewfinder intro, stacked frames, photo grids and
+   full-width breaks.
    Without scripts or with reduced motion everything is a plain, readable page. */
 .ft { overflow-x: clip; }
 .ft .page { overflow-x: clip; }
@@ -38,7 +38,7 @@
 .ft-vf .guides i:nth-child(3) { top: 33.33%; left: 0; right: 0; height: 1px; }
 .ft-vf .guides i:nth-child(4) { top: 66.66%; left: 0; right: 0; height: 1px; }
 
-/* Focus brackets, shared by the cover and the flipbook. */
+/* Focus brackets on the cover. */
 .ft-af { position: absolute; color: #edebe6; opacity: 0; pointer-events: none; }
 .ft-af i { position: absolute; width: clamp(14px, 20%, 30px); height: clamp(14px, 20%, 30px); border: 0 solid currentColor; }
 .ft-af i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; }
@@ -65,35 +65,22 @@
 .ft-lead + .ft-grid { margin-top: clamp(24px, 4.5vh, 48px); }
 
 /* ---- full-width breaks ---- */
-.ft-full { position: relative; height: 100vh; height: 100svh; margin: clamp(40px, 9vh, 110px) 0; overflow: hidden; background: #0d0d0c; }
-.ft-full .ph { position: absolute; inset: 0; background: none; }
+.ft-full { position: relative; height: 100vh; height: 100svh; margin: clamp(40px, 9vh, 110px) 0; overflow: hidden; }
+.ft-full .ph { position: absolute; inset: 0; background: none !important; }
+/* Top and bottom edges melt into the page. */
+.ft-full .ph, .ft-full.has-title::after { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent); }
 .ft-full .ph img { object-position: 50% 45%; }
 @media (max-aspect-ratio: 1/1) { .ft-full { height: 74svh; } .ft-full.has-title { height: 88svh; } }
 .ft-full.has-title::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(13, 13, 12, 0.9), rgba(13, 13, 12, 0.35) 34%, rgba(13, 13, 12, 0) 60%); }
-.ft-full .ft-head { --ink-soft: #cfccc5; position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(28px, 7vh, 72px); padding: 0 var(--gutter); text-align: center; color: #edebe6; display: grid; justify-items: center; pointer-events: none; }
+.ft-full .ft-head { --ink-soft: #cfccc5; position: absolute; z-index: 1; left: 0; right: 0; bottom: 17%; padding: 0 var(--gutter); text-align: center; color: #edebe6; display: grid; justify-items: center; pointer-events: none; }
 
-/* ---- flipbook: one frame per step of the scroll ---- */
-.ft-flip { padding: clamp(24px, 6vh, 72px) var(--gutter); }
-.ft-flip .ft-head { text-align: center; display: grid; justify-items: center; margin-bottom: 28px; }
-.ft-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-.ft-frames .ph { aspect-ratio: 2 / 3; }
-:root.ft-motion .ft-flip.is-pinned { height: 420vh; padding: 0; }
-:root.ft-motion .ft-flip.is-pinned .ft-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(20px, 4vw, 72px); padding: 0 var(--gutter); overflow: hidden; }
-:root.ft-motion .ft-flip.is-pinned .ft-head { justify-items: end; text-align: right; margin: 0; }
-:root.ft-motion .ft-flip.is-pinned .ft-frames { position: relative; display: block; height: min(88vh, 88svh); aspect-ratio: 2 / 3; }
-:root.ft-motion .ft-flip.is-pinned .ft-frames .ph { position: absolute; inset: 0; visibility: hidden; }
-:root.ft-motion .ft-flip.is-pinned .ft-frames .ph.on { visibility: visible; }
-.ft-frames .ft-af { z-index: 2; inset: 12% 10% 34% 10%; }
-.ft-shut { position: absolute; inset: 0; z-index: 3; background: #0d0d0c; opacity: 0; pointer-events: none; }
-.ft-count { display: none; }
-:root.ft-motion .ft-flip.is-pinned .ft-count { display: block; font-family: var(--brand); font-weight: 700; margin: 0; font-size: clamp(22px, 2.6vw, 44px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-@media (max-width: 860px) {
-  :root.ft-motion .ft-flip.is-pinned .ft-pin { display: block; padding: 0; background: #0d0d0c; }
-  :root.ft-motion .ft-flip.is-pinned .ft-frames { width: 100%; height: 100%; aspect-ratio: auto; }
-  :root.ft-motion .ft-flip.is-pinned .ft-frames .ph img { object-position: 60% 50%; }
-  :root.ft-motion .ft-flip.is-pinned .ft-pin::after { content: ""; position: absolute; inset: 50% 0 0; z-index: 3; pointer-events: none; background: linear-gradient(to top, rgba(13, 13, 12, 0.94) 10%, rgba(13, 13, 12, 0)); }
-  :root.ft-motion .ft-flip.is-pinned .ft-head { --ink-soft: #cfccc5; position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(40px + env(safe-area-inset-bottom, 0px)); padding: 0 var(--gutter); color: #edebe6; justify-items: center; text-align: center; pointer-events: none; }
-  :root.ft-motion .ft-flip.is-pinned .ft-count { display: none; }
+/* ---- stack: big frames, one after the other ---- */
+.ft-stack { display: grid; gap: clamp(14px, 2vw, 28px); padding: 0 var(--gutter); margin: clamp(24px, 6vh, 72px) auto; max-width: calc(1040px + 2 * var(--gutter)); }
+.ft-stack .ph { aspect-ratio: var(--r); }
+.ft-lead + .ft-stack { margin-top: clamp(28px, 5vh, 56px); }
+@media (min-width: 700px) {
+  .ft-stack { grid-template-columns: 1fr 1fr; padding-bottom: clamp(48px, 9vw, 120px); }
+  .ft-stack .ph:nth-child(even) { position: relative; top: clamp(48px, 9vw, 120px); }
 }
 
 /* ---- grids: rows that fill the width, every photo keeps its shape ---- */
@@ -102,9 +89,29 @@
 .ft-grid.is-laid .ph { flex: none; aspect-ratio: auto; }
 .ft-grid .ph img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .ft-grid .ph:hover img { transform: scale(1.03); } }
-@supports (animation-timeline: view()) {
-  :root.ft-motion .ft-grid .ph { animation: fx-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+
+/* ---- fade on scroll ----
+   The same motion as the homepage: things fade in as they come up from the bottom of the
+   screen and fade out as they leave at the top, tied to the scroll itself. Nothing is
+   pinned and nothing holds the page still. Older browsers get a short fade (feature.js). */
+@media (prefers-reduced-motion: no-preference) {
+  :root.fx-scroll :is(.ft-story p, .ft-head > *, .ft-grid .ph, .ft-stack .ph, .ft-end .story-meta) {
+    animation: fx-in linear both, fx-out linear both;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 80%, exit 20% exit 100%;
+  }
+  :root.fx-scroll .ft-full {
+    view-timeline: --break block;
+    animation: fade-in linear both, ft-fade-out linear both;
+    animation-timeline: view(), view();
+    animation-range: entry 5% entry 65%, exit 35% exit 95%;
+  }
+  :root.fx-scroll .ft-full .ft-head > * { animation: none; }
+  :root.fx-scroll .ft-full .ph img { animation: ft-drift linear both; animation-timeline: --break; animation-range: cover 0% cover 100%; }
+  :root.fx-scroll .ft-hero { animation: ft-fade-out linear both; animation-timeline: view(); animation-range: exit 25% exit 95%; }
 }
+@keyframes ft-fade-out { to { opacity: 0; } }
+@keyframes ft-drift { from { transform: translate3d(0, -4.5%, 0) scale(1.1); } to { transform: translate3d(0, 4.5%, 0) scale(1.1); } }
 
 /* ---- the end ---- */
 .ft-end { padding: clamp(24px, 6vh, 64px) var(--gutter) 0; }
