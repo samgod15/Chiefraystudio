@@ -985,7 +985,7 @@ def build():
         url = f"{site_url}/work/{slug}/"
         who = r["client"] or r["title"]
         place = r["place"]
-        page_title = f"{who} photo shoot" + (f" in {place}" if place else "") + f" | {name}"
+        page_title = f"{who} photo shoot" + (f" {'at' if place.startswith('The ') else 'in'} {place}" if place else "") + f" | {name}"
         desc = (r["story"][0] if r["story"] else f"Photos for {who}.")
         if len(desc) > 155:
             desc = desc[:152].rsplit(" ", 1)[0] + "..."
