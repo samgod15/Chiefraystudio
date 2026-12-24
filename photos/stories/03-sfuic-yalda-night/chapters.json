@@ -25,7 +25,6 @@
     "yalda-3596.jpg",
     "yalda-3563.jpg",
     "yalda-3580.jpg",
-    "yalda-3640.jpg",
     "yalda-3585.jpg",
     "yalda-3574.jpg",
     "yalda-3578.jpg",
@@ -34,7 +33,7 @@
   },
   {
    "type": "full",
-   "photo": "yalda-3709.jpg"
+   "photo": "yalda-3684.jpg"
   },
   {
    "type": "stack",
@@ -53,7 +52,6 @@
     "yalda-3607.jpg",
     "yalda-3651.jpg",
     "yalda-3657.jpg",
-    "yalda-3612.jpg",
     "yalda-3652.jpg",
     "yalda-3906.jpg"
    ]
@@ -70,10 +68,8 @@
     "yalda-3818.jpg",
     "yalda-3805.jpg",
     "yalda-3808.jpg",
-    "yalda-3791.jpg",
     "yalda-3717.jpg",
     "yalda-3757.jpg",
-    "yalda-3862.jpg",
     "yalda-3687.jpg",
     "yalda-3660.jpg",
     "yalda-3800.jpg",
@@ -84,20 +80,16 @@
   },
   {
    "type": "full",
-   "photo": "yalda-3685.jpg"
+   "photo": "yalda-3791.jpg"
   },
   {
    "type": "grid",
    "photos": [
     "yalda-3893.jpg",
     "yalda-3786.jpg",
-    "yalda-3950.jpg",
-    "yalda-3726.jpg",
     "yalda-3968.jpg",
     "yalda-3728.jpg",
-    "yalda-3720.jpg",
-    "yalda-3684.jpg",
-    "yalda-3975.jpg"
+    "yalda-3720.jpg"
    ]
   }
  ],
@@ -111,20 +103,15 @@
   "yalda-3596.jpg": "Croissants topped with herbs and pomegranate seeds",
   "yalda-3600.jpg": "Trays of food laid out around a bamboo pillar",
   "yalda-3607.jpg": "DJ controller lit by its own blue lights",
-  "yalda-3612.jpg": "DJ controller from above with glowing pads",
-  "yalda-3640.jpg": "Tray of herb-topped canapes on the bamboo bar",
   "yalda-3651.jpg": "DJ in a plaid jacket mixing in front of a stone wall",
   "yalda-3652.jpg": "DJ in a plaid jacket at the controller",
   "yalda-3657.jpg": "DJ at the booth behind a laptop",
   "yalda-3660.jpg": "Guests watching the floor in blue light",
   "yalda-3671.jpg": "Friends talking under red and violet light in front of a neon mural",
   "yalda-3684.jpg": "A wide view of the dance floor in blue light",
-  "yalda-3685.jpg": "A couple dancing in green light with the neon mural blurring behind them",
   "yalda-3687.jpg": "Two friends holding hands and dancing under a red light",
-  "yalda-3709.jpg": "The Waldorf's tiki room in red and violet light as the dance floor fills up",
   "yalda-3717.jpg": "Five guests posing with peace signs",
   "yalda-3720.jpg": "Six friends with their arms around each other",
-  "yalda-3726.jpg": "A guest smiling with her eyes down",
   "yalda-3728.jpg": "Two guests in profile in pink light",
   "yalda-3751.jpg": "The dance floor in full swing",
   "yalda-3757.jpg": "A guest in red singing along",
@@ -136,7 +123,6 @@
   "yalda-3818.jpg": "Three friends dancing together on the Yalda dance floor",
   "yalda-3819.jpg": "Friends hugging on the dance floor",
   "yalda-3861.jpg": "Three women dancing with their hands up against a streak of neon",
-  "yalda-3862.jpg": "Two guests dancing hand in hand",
   "yalda-3883.jpg": "A guest in red seen from behind under a green spotlight",
   "yalda-3893.jpg": "A guest dancing with her arms raised in front of the neon mural",
   "yalda-3906.jpg": "Hands blurred in motion over the decks",
@@ -144,8 +130,6 @@
   "yalda-3933.jpg": "DJ reaching across the mixer",
   "yalda-3937.jpg": "DJ cueing a track with a hand to his ear",
   "yalda-3942.jpg": "DJ looking down at the glowing decks",
-  "yalda-3950.jpg": "The dance floor glowing green",
-  "yalda-3968.jpg": "Raised hands in deep red light",
-  "yalda-3975.jpg": "Neon skeleton mural on the Waldorf's wall"
+  "yalda-3968.jpg": "Raised hands in deep red light"
  }
 }
