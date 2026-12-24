@@ -33,7 +33,8 @@
   },
   {
    "type": "full",
-   "photo": "yalda-3684.jpg"
+   "photo": "yalda-3684.jpg",
+   "tall": "yalda-3762.jpg"
   },
   {
    "type": "stack",
@@ -60,7 +61,8 @@
    "type": "full",
    "photo": "yalda-3671.jpg",
    "title": "the floor",
-   "note": "Doors at eight. Full by nine."
+   "note": "Doors at eight. Full by nine.",
+   "tall": "yalda-3882.jpg"
   },
   {
    "type": "grid",
@@ -80,7 +82,8 @@
   },
   {
    "type": "full",
-   "photo": "yalda-3791.jpg"
+   "photo": "yalda-3791.jpg",
+   "tall": "yalda-3803.jpg"
   },
   {
    "type": "grid",
@@ -130,6 +133,9 @@
   "yalda-3933.jpg": "DJ reaching across the mixer",
   "yalda-3937.jpg": "DJ cueing a track with a hand to his ear",
   "yalda-3942.jpg": "DJ looking down at the glowing decks",
-  "yalda-3968.jpg": "Raised hands in deep red light"
+  "yalda-3968.jpg": "Raised hands in deep red light",
+  "yalda-3762.jpg": "Friends saying hello under red lights as the night gets going",
+  "yalda-3882.jpg": "The dance floor from the middle of it, pink light and hands in the air",
+  "yalda-3803.jpg": "Two guests slow dancing with their arms around each other"
  }
 }

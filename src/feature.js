@@ -130,7 +130,7 @@
   }
 
   /* ------------------------------------------------ viewer */
-  const links = $$('a.ph');
+  let links = $$('a.ph');
   const V = $('#viewer'), big = $('#ftv-img'), count = $('#ftv-count'), set = $('#ftv-set');
   let at = 0, opener = null;
   function show(i) {
@@ -155,8 +155,10 @@
     if (!a || !V.showModal || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     opener = a;
+    const shown = $$('a.ph').filter((el) => el.offsetParent !== null || el.getClientRects().length); // skip the version meant for the other screen shape
     V.showModal();
     root.classList.add('lb-open');
+    links = shown;
     show(links.indexOf(a));
   });
   $('#ftv-close').addEventListener('click', () => V.close());

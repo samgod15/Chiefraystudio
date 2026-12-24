@@ -70,7 +70,13 @@
 /* Top and bottom edges melt into the page. */
 .ft-full .ph, .ft-full.has-title::after { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent); }
 .ft-full .ph img { object-position: 50% 45%; }
-@media (max-aspect-ratio: 1/1) { .ft-full { height: 74svh; } .ft-full.has-title { height: 88svh; } }
+.ft-full a.ph.on-tall { display: none; }
+/* Phones and upright tablets: the whole photo in its own shape, never cropped. */
+@media (max-aspect-ratio: 1/1) {
+  .ft-full { height: auto; width: min(100%, calc(92svh * var(--rt))); aspect-ratio: var(--rt); margin-inline: auto; }
+  .ft-full a.ph.on-tall { display: block; }
+  .ft-full a.ph.on-wide { display: none; }
+}
 .ft-full.has-title::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(13, 13, 12, 0.9), rgba(13, 13, 12, 0.35) 34%, rgba(13, 13, 12, 0) 60%); }
 .ft-full .ft-head { --ink-soft: #cfccc5; position: absolute; z-index: 1; left: 0; right: 0; bottom: 17%; padding: 0 var(--gutter); text-align: center; color: #edebe6; display: grid; justify-items: center; pointer-events: none; }
 
@@ -101,17 +107,14 @@
     animation-range: entry 0% entry 80%, exit 20% exit 100%;
   }
   :root.fx-scroll .ft-full {
-    view-timeline: --break block;
     animation: fade-in linear both, ft-fade-out linear both;
     animation-timeline: view(), view();
     animation-range: entry 5% entry 65%, exit 35% exit 95%;
   }
   :root.fx-scroll .ft-full .ft-head > * { animation: none; }
-  :root.fx-scroll .ft-full .ph img { animation: ft-drift linear both; animation-timeline: --break; animation-range: cover 0% cover 100%; }
   :root.fx-scroll .ft-hero { animation: ft-fade-out linear both; animation-timeline: view(); animation-range: exit 25% exit 95%; }
 }
 @keyframes ft-fade-out { to { opacity: 0; } }
-@keyframes ft-drift { from { transform: translate3d(0, -4.5%, 0) scale(1.1); } to { transform: translate3d(0, 4.5%, 0) scale(1.1); } }
 
 /* ---- the end ---- */
 .ft-end { padding: clamp(24px, 6vh, 64px) var(--gutter) 0; }

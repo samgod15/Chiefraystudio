@@ -438,9 +438,9 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
             warn(f"chapters.json: '{name}' isn't in this story's folder", where)
         return photo
 
-    def tile(p, lazy=True, size="g"):
+    def tile(p, lazy=True, size="g", extra=""):
         shot = esc(json.dumps(p.get("x", []), ensure_ascii=False))
-        return (f'<a class="ph" href="../../{esc(p["f"])}" style="--r:{p["w"] / p["h"]:.4f};background-color:{p["c"]}" data-x="{shot}">'
+        return (f'<a class="ph{extra}" href="../../{esc(p["f"])}" style="--r:{p["w"] / p["h"]:.4f};background-color:{p["c"]}" data-x="{shot}">'
                 f'<img src="../../{esc(p[size])}" width="{p["w"]}" height="{p["h"]}" {"loading=lazy " if lazy else ""}decoding="async" alt="{esc(p["alt"])}"></a>')
 
     def head(ch):
@@ -455,7 +455,11 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
         if kind == "full":
             photo = find(ch.get("photo", ""))
             if photo:
-                blocks.append(f'<section class="ft-full{" has-title" if ch.get("title") else ""}">{tile(photo, size="f")}{head(ch)}</section>')
+                # "tall" is a vertical photo for phones, so nothing gets cropped to fill the screen.
+                tall = find(ch["tall"]) if ch.get("tall") else None
+                pics = (tile(photo, size="f", extra=" on-wide") + tile(tall, size="f", extra=" on-tall")) if tall else tile(photo, size="f")
+                shape = f' style="--rt:{(tall or photo)["w"] / (tall or photo)["h"]:.4f}"'
+                blocks.append(f'<section class="ft-full{" has-title" if ch.get("title") else ""}"{shape}>{pics}{head(ch)}</section>')
             continue
         tiles = "".join(tile(p) for p in map(find, ch.get("photos", [])) if p)
         intro = f'<div class="ft-lead">{head(ch)}</div>' if ch.get("title") else ""
