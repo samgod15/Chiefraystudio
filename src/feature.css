@@ -108,6 +108,13 @@
   .ft-trio.has-3 .ph:first-child { grid-column: 2; grid-row: 1 / 4; }
 }
 
+/* On phones a trio and the grid next to it read as one set, with no empty band between them. */
+@media (max-width: 699px) {
+  .ft-trio:has(+ .ft-grid) { margin-bottom: 0; }
+  .ft-trio + .ft-grid { margin-top: var(--gap) !important; }
+  .ft-grid + .ft-trio { margin-top: calc(var(--gap) - clamp(24px, 6vh, 72px)); }
+}
+
 /* ---- grids: rows that fill the width, every photo keeps its shape ---- */
 .ft-grid { display: flex; flex-wrap: wrap; gap: var(--gap); padding: 0 var(--gutter); margin: clamp(24px, 6vh, 72px) 0; }
 .ft-grid .ph { flex: var(--r) 1 calc(var(--r) * 240px); aspect-ratio: var(--r); }

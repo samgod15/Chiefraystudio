@@ -87,21 +87,23 @@
     "yalda-3717.jpg",
     "yalda-3757.jpg",
     "yalda-3687.jpg",
-    "yalda-3660.jpg",
     "yalda-3800.jpg",
     "yalda-3751.jpg",
-    "yalda-3883.jpg",
     "yalda-3819.jpg"
    ]
   },
   {
-   "type": "full",
-   "photo": "yalda-3791.jpg",
-   "tall": "yalda-3803.jpg"
+   "type": "trio",
+   "photos": [
+    "yalda-3660.jpg",
+    "yalda-3803.jpg",
+    "yalda-3883.jpg"
+   ]
   },
   {
    "type": "grid",
    "photos": [
+    "yalda-3791.jpg",
     "yalda-3893.jpg",
     "yalda-3786.jpg",
     "yalda-3968.jpg",
