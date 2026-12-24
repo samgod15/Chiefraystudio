@@ -108,10 +108,36 @@
   .ft-trio.has-3 .ph:first-child { grid-column: 2; grid-row: 1 / 4; }
 }
 
+/* Wide screens: use the full width. Two sets sit side by side in one 17:9 block, a lone
+   set of three becomes one row, titles go left with their words on the right. */
+@media (min-width: 1100px) {
+  .ft-pair { display: grid; grid-template-columns: 9fr 8fr; gap: var(--gap); padding: 0 var(--gutter); margin: clamp(24px, 6vh, 72px) 0; }
+  .ft-pair .ft-trio { max-width: none; width: 100%; height: calc((100vw - 2 * var(--gutter)) * 9 / 17); margin: 0; padding: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .ft-pair .ft-trio.has-3 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .ft-pair .ft-trio .ph, .ft-pair .ft-trio.has-3 .ph:not(:first-child) { aspect-ratio: auto; min-height: 0; }
+  .ft-trio.is-solo { max-width: none; grid-template-columns: repeat(3, 1fr); }
+  .ft-trio.is-solo .ph:first-child { grid-column: auto; grid-row: auto; aspect-ratio: var(--r); }
+  .ft-lead + .ft-pair { margin-top: clamp(28px, 4.5vh, 56px); }
+
+  .ft-lead { text-align: left; }
+  .ft-lead .ft-head { grid-template-columns: 9fr 8fr; gap: var(--gap); align-items: end; justify-items: start; }
+  .ft-lead .ft-h { font-size: clamp(84px, 8.6vw, 220px); margin-left: -0.02em; white-space: nowrap; }
+  .ft-lead .ft-note { margin: 0; font-size: clamp(18px, 1.3vw, 30px); }
+  .ft-words { padding-bottom: 0.6vw; }
+
+  .ft-story { display: grid; grid-template-columns: 9fr 8fr; column-gap: var(--gap); align-items: start; text-align: left; }
+  .ft-story p { max-width: 34em; margin: 0 0 1em; font-size: clamp(18px, 1.3vw, 30px); grid-column: 2; }
+  .ft-story p:first-child { grid-column: 1; grid-row: 1 / 9; max-width: 13.5em; margin: 0; font-size: clamp(38px, 3.9vw, 92px); line-height: 1.1; letter-spacing: -0.03em; text-wrap: pretty; }
+  .ft-story p:nth-child(2) { padding-top: 0.45em; }
+}
+
+/* one bigger sentence next to a title */
+.ft-line { margin: 14px 0 0; max-width: 17em; color: var(--ink); font-weight: 700; font-size: clamp(24px, 2.5vw, 60px); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+
 /* On phones a trio and the grid next to it read as one set, with no empty band between them. */
 @media (max-width: 699px) {
-  .ft-trio:has(+ .ft-grid) { margin-bottom: 0; }
-  .ft-trio + .ft-grid { margin-top: var(--gap) !important; }
+  :is(.ft-trio, .ft-pair .ft-trio:last-child):has(+ .ft-grid), .ft-pair:has(+ .ft-grid) .ft-trio:last-child { margin-bottom: 0; }
+  :is(.ft-trio, .ft-pair) + .ft-grid { margin-top: var(--gap) !important; }
   .ft-grid + .ft-trio { margin-top: calc(var(--gap) - clamp(24px, 6vh, 72px)); }
 }
 
@@ -127,7 +153,7 @@
    screen and fade out as they leave at the top, tied to the scroll itself. Nothing is
    pinned and nothing holds the page still. Older browsers get a short fade (feature.js). */
 @media (prefers-reduced-motion: no-preference) {
-  :root.fx-scroll :is(.ft-story p, .ft-head > *, .ft-grid .ph, .ft-stack .ph, .ft-end .story-meta) {
+  :root.fx-scroll :is(.ft-story p, .ft-h, .ft-words > *, .ft-grid .ph, .ft-stack .ph, .ft-end .story-meta) {
     animation: fx-in linear both, fx-out linear both;
     animation-timeline: view(), view();
     animation-range: entry 0% entry 80%, exit 20% exit 100%;
@@ -137,7 +163,7 @@
     animation-timeline: view(), view();
     animation-range: entry 5% entry 65%, exit 35% exit 95%;
   }
-  :root.fx-scroll .ft-full .ft-head > * { animation: none; }
+  :root.fx-scroll .ft-full :is(.ft-h, .ft-words > *) { animation: none; }
   :root.fx-scroll .ft-hero { animation: ft-fade-out linear both; animation-timeline: view(); animation-range: exit 25% exit 95%; }
 }
 @keyframes ft-fade-out { to { opacity: 0; } }

@@ -438,10 +438,12 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
             warn(f"chapters.json: '{name}' isn't in this story's folder", where)
         return photo
 
-    def tile(p, lazy=True, size="g", extra=""):
+    def tile(p, lazy=True, size="g", extra="", sizes=""):
         shot = esc(json.dumps(p.get("x", []), ensure_ascii=False))
+        # Big tiles list both files, so large screens load the sharp one.
+        pick = f'srcset="../../{esc(p["g"])} {p["gw"]}w, ../../{esc(p["f"])} {p["w"]}w" sizes="{sizes}" ' if sizes and p.get("gw") else ""
         return (f'<a class="ph{extra}" href="../../{esc(p["f"])}" style="--r:{p["w"] / p["h"]:.4f};background-color:{p["c"]}" data-x="{shot}">'
-                f'<img src="../../{esc(p[size])}" width="{p["w"]}" height="{p["h"]}" {"loading=lazy " if lazy else ""}decoding="async" alt="{esc(p["alt"])}"></a>')
+                f'<img src="../../{esc(p[size])}" {pick}width="{p["w"]}" height="{p["h"]}" {"loading=lazy " if lazy else ""}decoding="async" alt="{esc(p["alt"])}"></a>')
 
     def head(ch):
         if not ch.get("title"):
@@ -450,11 +452,31 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
         credit = (f' <a class="story-link" href="{esc(who["url"])}" target="_blank" rel="noopener">{esc(who["name"])}</a>'
                   if who.get("name") and str(who.get("url", "")).startswith("https://") else "")
         note = f'<p class="ft-note">{esc(ch["note"])}{credit}</p>' if ch.get("note") else ""
-        return f'<div class="ft-head"><h2 class="ft-h"><span class="sl" aria-hidden="true">/</span>{esc(ch["title"])}</h2>{note}</div>'
+        # "line" is one bigger sentence in the studio's own words. Never put words in someone's mouth here.
+        line = f'<p class="ft-line">{esc(ch["line"])}</p>' if ch.get("line") else ""
+        words = f'<div class="ft-words">{note}{line}</div>' if note or line else ""
+        return f'<div class="ft-head"><h2 class="ft-h"><span class="sl" aria-hidden="true">/</span>{esc(ch["title"])}</h2>{words}</div>'
 
     blocks = []
-    for ch in chapters["chapters"]:
+    todo = list(chapters["chapters"])
+    is_trio = lambda c: c.get("type") == "trio" and len(c.get("photos", [])) in (3, 4)
+
+    def trio(ch, cls=""):
+        found = [p for p in map(find, ch.get("photos", [])) if p]
+        tiles = "".join(tile(p, sizes="(min-width: 1100px) 36vw, 100vw" if n == 0 else "(min-width: 1100px) 18vw, 50vw") for n, p in enumerate(found))
+        return f'<div class="ft-stack ft-trio{" has-3" if len(found) == 4 else ""}{cls}">{tiles}</div>'
+
+    while todo:
+        ch = todo.pop(0)
         kind = ch.get("type", "grid")
+        if is_trio(ch):
+            intro = f'<div class="ft-lead">{head(ch)}</div>' if ch.get("title") else ""
+            # A trio of 3 followed by a trio of 4 sits side by side on wide screens and fills the width.
+            if len(ch["photos"]) == 3 and todo and is_trio(todo[0]) and len(todo[0]["photos"]) == 4 and not todo[0].get("title"):
+                blocks.append(f'{intro}<div class="ft-pair">{trio(ch)}{trio(todo.pop(0))}</div>')
+            else:
+                blocks.append(intro + trio(ch, " is-solo" if len(ch["photos"]) == 3 else ""))
+            continue
         if kind == "full":
             photo = find(ch.get("photo", ""))
             if photo:
@@ -464,10 +486,9 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
                 shape = f' style="--rt:{(tall or photo)["w"] / (tall or photo)["h"]:.4f}"'
                 blocks.append(f'<section class="ft-full{" has-title" if ch.get("title") else ""}"{shape}>{pics}{head(ch)}</section>')
             continue
-        tiles = "".join(tile(p) for p in map(find, ch.get("photos", [])) if p)
+        tiles = "".join(tile(p, sizes="30vw") for p in map(find, ch.get("photos", [])) if p)
         intro = f'<div class="ft-lead">{head(ch)}</div>' if ch.get("title") else ""
-        trio = "ft-stack ft-trio" + (" has-3" if len(ch.get("photos", [])) == 4 else "")
-        blocks.append(f'{intro}<div class="{ {"stack": "ft-stack", "trio": trio}.get(kind, "ft-grid") }">{tiles}</div>')
+        blocks.append(f'{intro}<div class="{"ft-stack" if kind == "stack" else "ft-grid"}">{tiles}</div>')
 
     hero = chapters.get("hero", {})
     wide = by_name.get(hero.get("wide")) or r["photos"][0]
@@ -571,6 +592,7 @@ def build():
             photo = {
                 "id": f"{cat['id']}-{slug}",
                 "g": f"img/{cat['id']}/{name}-g.webp",
+                "gw": meta["gw"],
                 "f": f"img/{cat['id']}/{name}-f.webp",
                 "w": meta["w"], "h": meta["h"],
                 "c": meta["c"],

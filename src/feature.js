@@ -98,6 +98,7 @@
         left -= w;
         r.el.style.width = w + 'px';
         r.el.style.height = Math.round(h) + 'px';
+        if (width >= 900) r.el.firstElementChild.sizes = w + 'px'; // big screens get the sharp file
       });
     }
     grid.classList.add('is-laid');
@@ -125,7 +126,7 @@
           e.target.classList.toggle('fx-below', !e.isIntersecting && !above);
         }
       }, { rootMargin: '-24px 0px -4% 0px' });
-      $$('.ft-story p, .ft-lead .ft-head > *, .ft-grid .ph, .ft-stack .ph, .ft-full, .ft-end .story-meta, .story-foot > *').forEach((el) => { el.classList.add('fx-t'); io.observe(el); });
+      $$('.ft-story p, .ft-lead .ft-h, .ft-lead .ft-words > *, .ft-grid .ph, .ft-stack .ph, .ft-full, .ft-end .story-meta, .story-foot > *').forEach((el) => { el.classList.add('fx-t'); io.observe(el); });
     }
   }
 
