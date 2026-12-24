@@ -44,11 +44,11 @@
   {
    "type": "trio",
    "title": "the booth",
-   "note": "Three frames, seconds apart, just after ten. On the decks:",
+   "note": "On the decks:",
    "photos": [
+    "yalda-3657.jpg",
     "yalda-3937.jpg",
-    "yalda-3933.jpg",
-    "yalda-3942.jpg"
+    "yalda-3933.jpg"
    ],
    "credit": {
     "name": "DJ Sana",
@@ -56,13 +56,19 @@
    }
   },
   {
+   "type": "trio",
+   "photos": [
+    "yalda-3651.jpg",
+    "yalda-3652.jpg",
+    "yalda-3906.jpg",
+    "yalda-3942.jpg"
+   ]
+  },
+  {
    "type": "grid",
    "photos": [
     "yalda-3607.jpg",
-    "yalda-3651.jpg",
-    "yalda-3657.jpg",
-    "yalda-3652.jpg",
-    "yalda-3906.jpg"
+    "yalda-3912.jpg"
    ]
   },
   {
@@ -114,9 +120,9 @@
   "yalda-3596.jpg": "Croissants topped with herbs and pomegranate seeds",
   "yalda-3600.jpg": "Trays of food laid out around a bamboo pillar",
   "yalda-3607.jpg": "DJ controller lit by its own blue lights",
-  "yalda-3651.jpg": "DJ in a plaid jacket mixing in front of a stone wall",
-  "yalda-3652.jpg": "DJ in a plaid jacket at the controller",
-  "yalda-3657.jpg": "DJ at the booth behind a laptop",
+  "yalda-3651.jpg": "DJ Sana in a plaid jacket, orange light streaking behind him",
+  "yalda-3652.jpg": "DJ Sana in a plaid jacket at the controller",
+  "yalda-3657.jpg": "DJ Sana at the booth with orange light streaking overhead",
   "yalda-3660.jpg": "Guests watching the floor in blue light",
   "yalda-3671.jpg": "Friends talking under red and violet light in front of a neon mural",
   "yalda-3684.jpg": "A wide view of the dance floor in blue light",
@@ -143,6 +149,7 @@
   "yalda-3968.jpg": "Raised hands in deep red light",
   "yalda-3762.jpg": "Friends saying hello under red lights as the night gets going",
   "yalda-3882.jpg": "The dance floor from the middle of it, pink light and hands in the air",
-  "yalda-3803.jpg": "Two guests slow dancing with their arms around each other"
+  "yalda-3803.jpg": "Two guests slow dancing with their arms around each other",
+  "yalda-3912.jpg": "DJ Sana's hands over the glowing decks"
  }
 }
