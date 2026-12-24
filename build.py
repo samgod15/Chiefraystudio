@@ -446,7 +446,10 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
     def head(ch):
         if not ch.get("title"):
             return ""
-        note = f'<p class="ft-note">{esc(ch["note"])}</p>' if ch.get("note") else ""
+        who = ch.get("credit") or {}
+        credit = (f' <a class="story-link" href="{esc(who["url"])}" target="_blank" rel="noopener">{esc(who["name"])}</a>'
+                  if who.get("name") and str(who.get("url", "")).startswith("https://") else "")
+        note = f'<p class="ft-note">{esc(ch["note"])}{credit}</p>' if ch.get("note") else ""
         return f'<div class="ft-head"><h2 class="ft-h"><span class="sl" aria-hidden="true">/</span>{esc(ch["title"])}</h2>{note}</div>'
 
     blocks = []

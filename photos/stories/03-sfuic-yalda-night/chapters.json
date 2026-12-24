@@ -44,12 +44,16 @@
   {
    "type": "trio",
    "title": "the booth",
-   "note": "Three frames, seconds apart, just after ten.",
+   "note": "Three frames, seconds apart, just after ten. On the decks:",
    "photos": [
     "yalda-3937.jpg",
     "yalda-3933.jpg",
     "yalda-3942.jpg"
-   ]
+   ],
+   "credit": {
+    "name": "DJ Sana",
+    "url": "https://www.instagram.com/djsanagold/"
+   }
   },
   {
    "type": "grid",
@@ -133,9 +137,9 @@
   "yalda-3883.jpg": "A guest in red seen from behind under a green spotlight",
   "yalda-3893.jpg": "A guest dancing with her arms raised in front of the neon mural",
   "yalda-3906.jpg": "Hands blurred in motion over the decks",
-  "yalda-3933.jpg": "DJ reaching across the mixer",
-  "yalda-3937.jpg": "DJ cueing a track with a hand to his ear",
-  "yalda-3942.jpg": "DJ looking down at the glowing decks",
+  "yalda-3933.jpg": "DJ Sana reaching across the mixer",
+  "yalda-3937.jpg": "DJ Sana cueing a track with a hand to his ear",
+  "yalda-3942.jpg": "DJ Sana looking down at the glowing decks",
   "yalda-3968.jpg": "Raised hands in deep red light",
   "yalda-3762.jpg": "Friends saying hello under red lights as the night gets going",
   "yalda-3882.jpg": "The dance floor from the middle of it, pink light and hands in the air",
