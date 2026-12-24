@@ -463,7 +463,7 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
             continue
         tiles = "".join(tile(p) for p in map(find, ch.get("photos", [])) if p)
         intro = f'<div class="ft-lead">{head(ch)}</div>' if ch.get("title") else ""
-        blocks.append(f'{intro}<div class="{"ft-stack" if kind == "stack" else "ft-grid"}">{tiles}</div>')
+        blocks.append(f'{intro}<div class="{ {"stack": "ft-stack", "trio": "ft-stack ft-trio"}.get(kind, "ft-grid") }">{tiles}</div>')
 
     hero = chapters.get("hero", {})
     wide = by_name.get(hero.get("wide")) or r["photos"][0]

@@ -89,6 +89,15 @@
   .ft-stack .ph:nth-child(even) { position: relative; top: clamp(48px, 9vw, 120px); }
 }
 
+/* one big frame with two small ones: under it on phones, beside it on wide screens */
+.ft-trio { grid-template-columns: 1fr 1fr; gap: var(--gap); padding-bottom: 0; }
+.ft-trio .ph:first-child { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .ft-trio { grid-template-columns: 2fr 1fr; }
+  .ft-trio .ph:first-child { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; }
+  .ft-trio .ph:nth-child(even) { top: 0; }
+}
+
 /* ---- grids: rows that fill the width, every photo keeps its shape ---- */
 .ft-grid { display: flex; flex-wrap: wrap; gap: var(--gap); padding: 0 var(--gutter); margin: clamp(24px, 6vh, 72px) 0; }
 .ft-grid .ph { flex: var(--r) 1 calc(var(--r) * 240px); aspect-ratio: var(--r); }

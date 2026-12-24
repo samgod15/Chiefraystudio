@@ -37,13 +37,12 @@
    "tall": "yalda-3762.jpg"
   },
   {
-   "type": "stack",
+   "type": "trio",
    "title": "the booth",
-   "note": "Four frames, nineteen seconds, just after ten.",
+   "note": "Three frames, seconds apart, just after ten.",
    "photos": [
-    "yalda-3931.jpg",
-    "yalda-3933.jpg",
     "yalda-3937.jpg",
+    "yalda-3933.jpg",
     "yalda-3942.jpg"
    ]
   },
@@ -129,7 +128,6 @@
   "yalda-3883.jpg": "A guest in red seen from behind under a green spotlight",
   "yalda-3893.jpg": "A guest dancing with her arms raised in front of the neon mural",
   "yalda-3906.jpg": "Hands blurred in motion over the decks",
-  "yalda-3931.jpg": "DJ in a black shirt working the decks in low light",
   "yalda-3933.jpg": "DJ reaching across the mixer",
   "yalda-3937.jpg": "DJ cueing a track with a hand to his ear",
   "yalda-3942.jpg": "DJ looking down at the glowing decks",
