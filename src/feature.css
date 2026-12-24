@@ -98,6 +98,16 @@
   .ft-trio .ph:nth-child(even) { top: 0; }
 }
 
+/* one big and three small: the row under it on phones, the big one on the right on wide screens */
+.ft-trio.has-3 { grid-template-columns: repeat(3, 1fr); }
+.ft-trio.has-3 .ph:not(:first-child) { aspect-ratio: 2 / 3; }
+.ft-trio:has(+ .ft-trio) { margin-bottom: 0; }
+.ft-trio + .ft-trio { margin-top: var(--gap); }
+@media (min-width: 700px) {
+  .ft-trio.has-3 { grid-template-columns: 1fr 3fr; }
+  .ft-trio.has-3 .ph:first-child { grid-column: 2; grid-row: 1 / 4; }
+}
+
 /* ---- grids: rows that fill the width, every photo keeps its shape ---- */
 .ft-grid { display: flex; flex-wrap: wrap; gap: var(--gap); padding: 0 var(--gutter); margin: clamp(24px, 6vh, 72px) 0; }
 .ft-grid .ph { flex: var(--r) 1 calc(var(--r) * 240px); aspect-ratio: var(--r); }

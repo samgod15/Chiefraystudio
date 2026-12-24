@@ -18,16 +18,21 @@
  },
  "chapters": [
   {
-   "type": "grid",
+   "type": "trio",
    "title": "the spread",
    "note": "Croissants with pomegranate, finger sandwiches and two charcuterie boards. Food by Rivara Host and Events.",
    "photos": [
-    "yalda-3596.jpg",
     "yalda-3563.jpg",
     "yalda-3580.jpg",
-    "yalda-3585.jpg",
+    "yalda-3585.jpg"
+   ]
+  },
+  {
+   "type": "trio",
+   "photos": [
     "yalda-3574.jpg",
     "yalda-3578.jpg",
+    "yalda-3596.jpg",
     "yalda-3600.jpg"
    ]
   },
