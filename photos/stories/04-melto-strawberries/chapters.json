@@ -1,0 +1,92 @@
+{
+ "kicker": "Strawberries and melted chocolate for Melto",
+ "hero": {
+  "wide": "strawberries-cover.jpg",
+  "tall": "strawberries-22.jpg",
+  "focus": {
+   "wide": [
+    0.5,
+    0.4,
+    0.3
+   ],
+   "tall": [
+    0.45,
+    0.36,
+    0.14
+   ]
+  }
+ },
+ "chapters": [
+  {
+   "type": "trio",
+   "title": "the fruit",
+   "note": "Before the chocolate.",
+   "photos": [
+    "strawberries-05.jpg",
+    "strawberries-09.jpg",
+    "strawberries-03.jpg"
+   ]
+  },
+  {
+   "type": "trio",
+   "title": "the drip",
+   "note": "Straight down the side of the cup.",
+   "photos": [
+    "strawberries-16.jpg",
+    "strawberries-15.jpg",
+    "strawberries-17.jpg"
+   ]
+  },
+  {
+   "type": "trio",
+   "photos": [
+    "strawberries-12.jpg",
+    "strawberries-10.jpg",
+    "strawberries-13.jpg"
+   ]
+  },
+  {
+   "type": "full",
+   "photo": "strawberries-hand.jpg",
+   "tall": "strawberries-23.jpg",
+   "title": "to go"
+  },
+  {
+   "type": "grid",
+   "photos": [
+    "strawberries-20.jpg",
+    "strawberries-22.jpg",
+    "strawberries-24.jpg"
+   ]
+  },
+  {
+   "type": "grid",
+   "photos": [
+    "strawberries-19.jpg",
+    "strawberries-04.jpg",
+    "strawberries-01.jpg"
+   ]
+  }
+ ],
+ "cta": "Want your food on here next?",
+ "alt": {
+  "strawberries-cover.jpg": "Chocolate-covered strawberries in a gold-rimmed glass",
+  "strawberries-hand.jpg": "A hand holding a cup of strawberries covered in melted chocolate",
+  "strawberries-01.jpg": "Fresh strawberries piled in a clear cup",
+  "strawberries-03.jpg": "A tall clear cup packed with fresh strawberries",
+  "strawberries-04.jpg": "Fresh strawberries in a gold-rimmed glass on a wooden board",
+  "strawberries-05.jpg": "Fresh strawberries in a glass seen from above",
+  "strawberries-09.jpg": "Three servings of fresh strawberries in a metal coupe, a glass and a cup",
+  "strawberries-10.jpg": "Strawberries topped with chocolate in a stemmed glass",
+  "strawberries-12.jpg": "Close-up of chocolate-covered strawberries in a gold-rimmed glass",
+  "strawberries-13.jpg": "Chocolate strawberries in a glass behind fresh ones in a metal coupe",
+  "strawberries-15.jpg": "A cup of strawberries with chocolate dripping down the side",
+  "strawberries-16.jpg": "Melted chocolate pooling under a cup of strawberries",
+  "strawberries-17.jpg": "A cup and a glass of chocolate strawberries side by side",
+  "strawberries-19.jpg": "A cup of chocolate strawberries seen from below",
+  "strawberries-20.jpg": "A hand holding up a cup of chocolate strawberries",
+  "strawberries-22.jpg": "Chocolate running down a cup of strawberries held in one hand",
+  "strawberries-23.jpg": "Melted chocolate over strawberries in a cup, held in one hand",
+  "strawberries-24.jpg": "An outstretched hand offering a cup of chocolate strawberries"
+ }
+}
