@@ -297,6 +297,15 @@ def story_link(value):
     return ""
 
 
+def link_handle(text, link):
+    """Turn the client's own @instagram into a link where the story mentions it."""
+    m = re.fullmatch(r"https://instagram\.com/([\w.]+)", link or "")
+    if not m:
+        return text
+    a = f'<a class="story-link" href="{esc(link)}" target="_blank" rel="noopener">@{m.group(1)}</a>'
+    return re.sub(rf"@{re.escape(m.group(1))}(?!\w)", lambda _: a, text)
+
+
 def read_story(folder):
     """story.txt: 'key: value' lines (title, place, date, client, category, cover),
     then the story itself. Blank lines separate paragraphs."""
@@ -528,7 +537,7 @@ def feature_page(r, chapters, where, file_of, values, site_url, following):
         "hero_html": hero_html,
         "title_words": " ".join(f'<span class="w">{esc(w)}</span>' for w in r["title"].split()),
         "kicker": esc(chapters.get("kicker") or r["client"]),
-        "story_html": "".join(f"<p>{esc(p)}</p>" for p in r["story"]),
+        "story_html": "".join(f"<p>{link_handle(esc(p), r['link'])}</p>" for p in r["story"]),
         "chapters_html": "\n".join(blocks),
         "meta_html": "".join(meta),
         "cta": esc(chapters.get("cta") or "Want your business on here next?"),
