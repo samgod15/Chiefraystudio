@@ -18,13 +18,14 @@
  },
  "chapters": [
   {
-   "type": "trio",
+   "type": "grid",
    "title": "the fruit",
    "note": "Before the chocolate.",
    "photos": [
     "strawberries-05.jpg",
     "strawberries-09.jpg",
-    "strawberries-03.jpg"
+    "strawberries-04.jpg",
+    "strawberries-01.jpg"
    ]
   },
   {
@@ -56,15 +57,8 @@
    "photos": [
     "strawberries-20.jpg",
     "strawberries-22.jpg",
-    "strawberries-24.jpg"
-   ]
-  },
-  {
-   "type": "grid",
-   "photos": [
-    "strawberries-19.jpg",
-    "strawberries-04.jpg",
-    "strawberries-01.jpg"
+    "strawberries-24.jpg",
+    "strawberries-19.jpg"
    ]
   }
  ],
@@ -73,7 +67,6 @@
   "strawberries-cover.jpg": "Chocolate-covered strawberries in a gold-rimmed glass",
   "strawberries-hand.jpg": "A hand holding a cup of strawberries covered in melted chocolate",
   "strawberries-01.jpg": "Fresh strawberries piled in a clear cup",
-  "strawberries-03.jpg": "A tall clear cup packed with fresh strawberries",
   "strawberries-04.jpg": "Fresh strawberries in a gold-rimmed glass on a wooden board",
   "strawberries-05.jpg": "Fresh strawberries in a glass seen from above",
   "strawberries-09.jpg": "Three servings of fresh strawberries in a metal coupe, a glass and a cup",
